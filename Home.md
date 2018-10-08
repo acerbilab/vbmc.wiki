@@ -14,9 +14,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Which MATLAB toolboxes or external packages does VBMC require?](#which-matlab-toolboxes-or-external-packages-does-vbmc-require)
   - [I am having trouble installing VBMC. Can you help?](#i-am-having-trouble-installing-vbmc-can-you-help)
 - [Input arguments](#input-arguments)
-  - [What is the objective function?](#what-is-the-objective-function)
-  - [Why the *negative* log likelihood?](#why-the-negative-log-likelihood)
-  - [My objective function requires additional data/inputs. How do I pass them to BADS?](#my-objective-function-requires-additional-datainputs-how-do-i-pass-them-to-bads)
+  - [What is the target function?](#what-is-the-target-function)
+  - [My target function requires additional data/inputs. How do I pass them to VBMC?](#my-target-function-requires-additional-datainputs-how-do-i-pass-them-to-vbmc)
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
   - [Does BADS support (partially) unconstrained optimization?](#does-bads-support-partially-unconstrained-optimization)
@@ -52,7 +51,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Which kind of problems is VBMC suited for?
 
-  We recommend VBMC for problems in which:
+  I would recommend VBMC for problems in which:
   - the target likelihood function is at least moderately expensive to compute (about 0.5 s or more per function evaluation);
   - the gradient is unavailable;
   - the number of input parameters is up to about `D = 10` (*maybe* up to `20`, but not more).
@@ -61,7 +60,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### What do I do if VBMC is not suited for my problem?
 
-  If the likelihood function is smooth and analytical, you should consider estimating the posterior via Markov Chain Monte Carlo, using probabilistic programming languages such as [Stan](http://mc-stan.org/) or [PyMC3](https://docs.pymc.io/).
+  If the likelihood function is smooth and analytical, you should consider estimating the posterior via Markov Chain Monte Carlo, for example using probabilistic programming languages such as [Stan](http://mc-stan.org/) or [PyMC3](https://docs.pymc.io/).
 
 
 ## Installation
@@ -80,21 +79,14 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 ## Input arguments
 
-- #### What is the objective function?
+- #### What is the target function?
 
-  The *objective* or *target* function is the function that you want BADS to minimize. It is specified by a function handle 
-  `fun`. 
+  The target function in VBMC is the (unnormalized) log posterior or log joint probability density, usually specified via a 
+  function handle `fun`.
 
-  For a typical model-fitting problem, `fun` is a function that computes the negative log likelihood of an input parameter 
-  vector `x`, for a given dataset and model.
+  For a typical model-fitting problem, `fun` is a function that computes the (unnormalized) log posterior of an input parameter vector `x`, for a given dataset and model. The log posterior is computed as log likelihood plus log prior.
 
-- #### Why the *negative* log likelihood?
-
-  By mathematical convention, BADS *minimizes* the objective function, as most other optimization algorithms. 
-
-  In the typical model-fitting scenario we want to [maximize the likelihood](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). Which is the same as maximizing the log likelihood. Which is the same as minimizing minus the log likelihood, *aka* the negative log likelihood. 
-
-- #### My objective function requires additional data/inputs. How do I pass them to BADS?
+- #### My target function requires additional data/inputs. How do I pass them to VBMC?
 
   Suppose that your function takes two inputs, `fun(x,data)`.
 
@@ -102,25 +94,32 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   ```matlab
   funwdata = @(x) fun(x,data);
   ```
-  where `data` has been defined before in the code. Now you can optimize `funwdata`, which takes a single input. Note that 
-  a *copy* of  `data` is embedded in `funwdata`. If you subsequently make any change to the original `data`, you will need 
-  to redefine the function handle if you want the changes to reflect in the optimization.
+  where `data` has been defined before in the code. Now you can pass to VBMC `funwdata`, which takes a single input. 
+  Note that a *copy* of `data` is embedded in `funwdata`. If you subsequently make any change to the original `data`, you 
+  will need to redefine the function handle if you want the changes to reflect in the inference.
 
-  Alternatively, `bads` can take additional inputs after `OPTIONS` (the eight argument). Any additional input is passed to 
-  the objective function. In this case, you would write
+  Alternatively, `vbmc` can take additional inputs after `OPTIONS` (the seventh argument). Any additional input is passed 
+  to the target function. In this case, you would write
   ```matlab
-  X = bads(fun,X0,LB,UB,PLB,PUB,NONBCON,OPTIONS,data) 
+  X = vbmc(fun,X0,LB,UB,PLB,PUB,OPTIONS,data) 
   ```
 - #### How do I choose the starting point `X0`?
 
-  First of all, keep in mind that you should restart BADS from different starting points. Probably a minimum of ten, ideally dozens, depending on your problem.
+  First of all, keep in mind that you should run VBMC from different starting points, as a sanity check for your solutions (see).
 
-  We recommend to choose starting points mostly inside the plausible box bounded by `PLB` and `PUB`, for example
+  A good starting point belongs to regions of high posterior probability density (even better, to *typical* regions).
+  Generally, a point in the vicinity of the mode of the posterior would represent a reasonable starting point.
+  You can find such points by running a few iterations of an optimizer first. Note that starting point cannot be *on* the bounds `LB` or `UB`. You can avoid this issue by constraining the preliminary optimization to be inside the plausible box, that is within `PLB` and `PUB`  (see also [below](#how-do-i-choose-plb-and-pub)).
+
+  You could use [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads) to perform the preliminary optimization inside the plausible box:
   ```matlab
+  % Pick starting point via a preliminary optimization with BADS
   nvars = numel(PLB);
   X0 = PLB + rand(1,nvars) .* (PUB - PLB);
+  opt_options = bads('defaults'); 
+  opt_options.MaxFunEvals = 50*D;  % Quick optimization
+  X0 = bads(@(x) -fun(x),X0,PLB,PUB,[],[],[],opt_options);
   ```
-  If you think that you would like to also draw points *outside* `PLB` and `PUB`, then by definition it means that your choice of `PLB` and `PUB` is too narrow (see also [below](#how-do-i-choose-plb-and-pub)).
 
 - #### How do I choose `LB` and `UB`?
 
