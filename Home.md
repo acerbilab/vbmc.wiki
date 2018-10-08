@@ -28,15 +28,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?](#why-do-you-estimate-fval-by-averaging-additional-function-evaluations-cant-you-return-the-gaussian-process-prediction-at-x)
   - [How is `overhead` in `OUTPUT` defined?](#how-is-overhead-in-output-defined)
   - [What's in the undocumented outputs of BADS?](#whats-in-the-undocumented-outputs-of-bads)
-- [Noisy objective function](#noisy-objective-function)
-  - [What is a *noisy* objective function?](#what-is-a-noisy-objective-function)
-  - [Why are noisy objective functions treated differently?](#why-are-noisy-objective-functions-treated-differently)
-  - [Should I tell BADS that my objective is noisy?](#should-i-tell-bads-that-my-objective-is-noisy)
-  - [Can BADS handle any arbitrary amount of noise in the objective?](#can-bads-handle-any-arbitrary-amount-of-noise-in-the-objective)
-  - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
 - [Display](#display)
   - [What are the quantities displayed by BADS during optimization?](#what-are-the-quantities-displayed-by-bads-during-optimization)
-  - [For a noisy function, I noticed that the series of displayed `E[f(x)]` values is *not* monotonically decreasing. Should I worry?](#for-a-noisy-function-i-noticed-that-the-series-of-displayed-efx-values-is-not-monotonically-decreasing-should-i-worry)
   - [Sometimes as `Actions` during optimization I read `Train (fail)`. What does it mean?](#sometimes-as-actions-during-optimization-i-read-train-fail-what-does-it-mean)
 - [Troubleshooting](#troubleshooting)
   - [BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)
@@ -241,7 +234,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
    If the objective function is [noisy](#noisy-objective-function), instead of `f(x)` BADS will report the expected value `E[f(x)]` and its standard deviation `SD[f(x)]` at the incumbent, both estimated via the current Gaussian process model.
 
-- #### For a noisy function, I noticed that the series of displayed `E[f(x)]` values is *not* monotonically decreasing. Should I worry?
+- #### I noticed that the series of displayed `ELBO` values is *not* monotonically increasing. Shouldn't the ELBO keep increasing during the variational optimization?
 
   Well spotted, but nothing to worry about. BADS keeps updating the estimate of `E[f(x)]` at the incumbent, which means that occasionally this value will *increase* across iterations, and sometimes it will oscillate for a few iterations. Also, if the noise is large, the Gaussian process approximation might occasionally fail, leading to outlier estimates for `E[f(x)]` (which should then recover in the subsequent iterations). All of this is part of the normal functioning of BADS.
 
