@@ -1,19 +1,18 @@
 # VBMC: Frequently Asked Questions
 
 This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
-If you have questions not covered here, please feel free to ask me at luigi.acerbi@unige.ch (putting 'VBMC' in the subject of the email).
+If you have questions not covered here, please feel free to ask me at luigi.acerbi@gmail.com (putting 'VBMC' in the subject of the email).
 
 
 ## Table of contents
 
 - [General](#general)
-  - [Which kind of problems is BADS suited for?](#which-kind-of-problems-is-bads-suited-for)
-  - [The performance of BADS on the real model-fitting problems reported in the paper is remarkable. Did you cherry-pick the results?](#the-performance-of-bads-on-the-real-model-fitting-problems-reported-in-the-paper-is-remarkable-did-you-cherry-pick-the-results)
-  - [What do I do if BADS is not suited for my problem?](#what-do-i-do-if-bads-is-not-suited-for-my-problem)
+  - [Which kind of problems is VBMC suited for?](#which-kind-of-problems-is-vbmc-suited-for)
+  - [What do I do if VBMC is not suited for my problem?](#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)
 - [Installation](#installation)
-  - [Where can I download BADS?](#where-can-i-download-bads)
-  - [Which MATLAB toolboxes or external packages does BADS require?](#which-matlab-toolboxes-or-external-packages-does-bads-require)
-  - [I am having trouble installing BADS. Can you help?](#i-am-having-trouble-installing-bads-can-you-help)
+  - [Where can I download VBMC?](#where-can-i-download-vbmc)
+  - [Which MATLAB toolboxes or external packages does VBMC require?](#which-matlab-toolboxes-or-external-packages-does-vbmc-require)
+  - [I am having trouble installing VBMC. Can you help?](#i-am-having-trouble-installing-vbmc-can-you-help)
 - [Input arguments](#input-arguments)
   - [What is the objective function?](#what-is-the-objective-function)
   - [Why the *negative* log likelihood?](#why-the-negative-log-likelihood)
@@ -51,44 +50,33 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 ## General
 
-- #### Which kind of problems is BADS suited for?
+- #### Which kind of problems is VBMC suited for?
 
-  We recommend BADS for problems in which:
-  - the objective function landscape is *rough* (nonsmooth), typically due to numerical approximations or noise;
-  - the objective function is moderately expensive to compute (e.g., more than 0.1 s per function evaluation);
+  We recommend VBMC for problems in which:
+  - the target likelihood function is at least moderately expensive to compute (about 0.5 s or more per function evaluation);
   - the gradient is unavailable;
-  - the number of input parameters is up to about `D = 15` (*maybe* `20`).
+  - the number of input parameters is up to about `D = 10` (*maybe* up to `20`, but not more).
 
-  If your objective function is fully analytical, BADS is most likely not suited for your problem (see [below](#what-do-i-do-if-bads-is-not-suited-for-my-problem)).
+  If your likelihood function is fully analytical, VBMC is most likely not the best tool for your problem (see [below](#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)).
 
-- #### The performance of BADS on the real model-fitting problems reported in the [paper](https://arxiv.org/abs/1705.04405) is remarkable. Did you cherry-pick the results?
+- #### What do I do if VBMC is not suited for my problem?
 
-  No, but we selected projects that we thought BADS would have been [suitable for](#which-kind-of-problems-is-bads-suited-for).
-
-- #### What do I do if BADS is not suited for my problem?
-
-  If the objective function is smooth and analytical, we would recommend to use `fmincon` instead (possibly feeding it the analytically calculated gradient).
-  If you can afford tens or even hundreds of thousand function evaluations, `cmaes` (with *active* covariance adaptation) is also a valid alternative.
-
-  In these cases, you may also consider [computing the full posterior](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions) via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization.
+  If the likelihood function is smooth and analytical, you should consider estimating the posterior via Markov Chain Monte Carlo, using probabilistic programming languages such as [Stan](http://mc-stan.org/) or [PyMC3](https://docs.pymc.io/).
 
 
 ## Installation
 
-- #### Where can I download BADS?
+- #### Where can I download VBMC?
 
-  [Here](https://github.com/lacerbi/bads/archive/master.zip).
+  [Here](https://github.com/lacerbi/vbmc/archive/master.zip).
 
-- #### Which MATLAB toolboxes or external packages does BADS require?
+- #### Which MATLAB toolboxes or external packages does VBMC require?
 
-  BADS does not require the separate installation of any external package. (BADS uses [GPML v3.6](http://www.gaussianprocess.org/gpml/code/matlab/doc/), which is already included in the installation bundle.)
+  At the moment, VBMC requires MATLAB's [Optimization Toolbox](https://www.mathworks.com/products/optimization.html)™ and possibly the [Statistics and Machine Learning Toolbox](https://www.mathworks.com/products/statistics.html)™. If I receive enough requests, I might remove dependency from these toolboxes in future versions of VBMC.
 
-  BADS runs with a bare installation of MATLAB (no other toolboxes required).
-  Having the MATLAB [Optimization Toolbox](https://www.mathworks.com/products/optimization.html)™ speeds things up for the optimization of the Gaussian process hyperparameters.
+- #### I am having trouble installing VBMC. Can you help?
 
-- #### I am having trouble installing BADS. Can you help?
-
-  Sure. The BADS installation should be pretty straightforward, so write me in detail which problem you are having.
+  Sure. The VBMC installation  should be pretty straightforward, so write me in detail which problem you are having.
 
 ## Input arguments
 
