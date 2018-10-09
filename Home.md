@@ -79,6 +79,21 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   For a typical model-fitting problem, `fun` is a function that computes the (unnormalized) log posterior of an input parameter vector `x`, for a given dataset and model. The log posterior is computed as log likelihood plus log prior.
 
+- #### Wait, do I need a prior?
+
+  Yes, you do. For the marginal likelihood (model evidence) to make sense as a model comparison metric, you should use a *proper* prior (that is, a prior that integrates to 1). Horrible things happen if you compute the marginal likelihood with an improper or unnormalized prior. 
+
+  Also, a prior will come in handy to set plausible bounds for the parameters (see below).
+
+  A uniform bounded prior is okay (although not ideal), as long as you correctly normalize it.
+
+- #### How do I specify the prior to VBMC?
+
+  At the moment, VBMC does not have explicit knowledge of the prior. 
+  You pass to VBMC the target function `fun`, which is a handle to the log joint distribution, that is log likelihood plus log prior.
+
+  For this reason, VBMC does *not* automatically normalize the prior — that is up to you.
+
 - #### My target function requires additional data/inputs. How do I pass them to VBMC?
 
   Suppose that your function takes two inputs, `fun(x,data)`.
@@ -91,8 +106,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   Note that a *copy* of `data` is embedded in `funwdata`. If you subsequently make any change to the original `data`, you 
   will need to redefine the function handle if you want the changes to reflect in the inference.
 
-  Alternatively, `vbmc` can take additional inputs after `OPTIONS` (the seventh argument). Any additional input is passed 
-  to the target function. In this case, you would write
+  Alternatively, VBMC can take additional inputs after `OPTIONS` (the seventh argument). Any additional input is passed to the target function. In this case, you would write
   ```matlab
   X = vbmc(fun,X0,LB,UB,PLB,PUB,OPTIONS,data) 
   ```
@@ -125,19 +139,17 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - unconstrained coordinates, specified with `LB(i) = -Inf` and `UB(i) = Inf`; or
   - bounded coordinates, in which both `LB(i)` and `UB(i)` are finite (with `LB(i) < UB(i)`).
 
-`vbmc` does not currently support half-bounded parameters (that is, parameters for which one bound is finite and the other is `Inf`). If you have such parameter, fix the 'unbounded' half to some large value (e.g., the 99.9th percentile of the prior).
-
 
 - #### Can I have parameters bounded only on one side?
 
-  Half-bounded parameters are coordinate dimensions for which one bound is finite and the other is infinite. At the moment, `vbmc` does not support half-bounded parameters.
+  Half-bounded parameters are coordinate dimensions for which one bound is finite and the other is infinite. At the moment, VBMC does not support half-bounded parameters.
 
-  If you need to set a half-bound constraint, fix the 'unbounded' half to some large but meaningful value (e.g., the 99.9th percentile of the prior). Do **not** set the unbounded half to some impossibly large value, with respect to the scale of your problem, otherwise `vbmc` is likely to fail.
+  If you need to set a half-bound constraint, fix the 'unbounded' half to some large but meaningful value (e.g., the 0.01th or 99.9th percentile of the prior, for, respectively, an 'unbounded' lower/upper bound). Do **not** set the unbounded half to some impossibly large value, with respect to the scale of your problem, otherwise VBMC is likely to fail.
 
 
 - #### Can I set `LB = UB` for some variable to fix it to a given value?
 
-  No — at the moment, `LB` and `UB` need to be distinct. This feature might be included in future versions of `vbmc`.
+  No — at the moment, `LB` and `UB` need to be distinct. This feature might be included in future versions of VBMC.
 
 - #### How do I choose `PLB` and `PUB`?
 
