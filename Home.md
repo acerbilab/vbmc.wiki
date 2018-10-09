@@ -172,13 +172,23 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### How do I choose `PLB` and `PUB`?
 
-  `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds of the optimization. Set them by thinking of a plausible 
-  range in which you would expect to find almost all solutions. The *plausible box* defined by `PLB` and `PUB` naturally 
-  represents a good region where to randomly draw starting points for the optimization (see [above](#how-do-i-choose-the-starting-point-x0)). If you *really* have no idea about a plausible range, you can leave `PLB` or `PUB` empty, or set them 
-  equal to `LB` and `UB`, but this should not be the norm.
+  `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds of the inference. 
+  Plausible bounds are used by VBMC to draw training points to construct the starting approximation of the posterior, and to initialize various hyperparameters of the algorithm, such as typical scales for the parameters. 
 
-  In the example above (see [previous question](#how-do-i-choose-lb-and-ub)), the plausible bounds for `sigma` (pointing 
-  motor noise) could go from a few pixels for `PLB` and several cm for `PUB`.
+  The plausible bounds need to be finite, and distinct from the hard bounds `LB` and `UB`. Choose the plausible bounds by thinking about the range in which you would expect most of the posterior probability mass to lie in, for each coordinate dimension.
+
+  In the absence of other information, I would recommend to set the plausible range as the 95% percentile interval of the prior (that is, set `PLB` to the 2.5% percentile and `PUB` to the 97.5% percentile). 
+
+  For example, for a Gaussian prior with a given mean `mu` and standard deviation `SD`, this would amount to
+  ```matlab
+  PLB = norminv(0.025,mu,SD);
+  PUB = norminv(0.975,mu,SD);
+  ```
+  which is about equivalent to
+  ```matlab
+  PLB = mu - 1.96*SD;
+  PUB = mu + 1.96*SD;
+  ```
   
 - #### How do I prevent BADS from evaluating certain inputs or regions of input space?
 
