@@ -13,11 +13,12 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Where can I download VBMC?](#where-can-i-download-vbmc)
   - [Which MATLAB toolboxes or external packages does VBMC require?](#which-matlab-toolboxes-or-external-packages-does-vbmc-require)
   - [I am having trouble installing VBMC. Can you help?](#i-am-having-trouble-installing-vbmc-can-you-help)
-- [Input arguments](#input-arguments)
+- [Input arguments - target function](#input-arguments---target-function)
   - [What is the target function?](#what-is-the-target-function)
   - [Wait, do I need a prior?](#wait-do-i-need-a-prior)
   - [How do I specify the prior to VBMC?](#how-do-i-specify-the-prior-to-vbmc)
   - [My target function requires additional data/inputs. How do I pass them to VBMC?](#my-target-function-requires-additional-datainputs-how-do-i-pass-them-to-vbmc)
+- [Input arguments - inference domain](#input-arguments---inference-domain)
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
   - [Does BADS support (partially) unconstrained optimization?](#does-bads-support-partially-unconstrained-optimization)
@@ -76,8 +77,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### What is the target function?
 
-  The target function in VBMC is the (unnormalized) log posterior or log joint probability density, usually specified via a 
-  function handle `fun`.
+  The target function in VBMC is the (unnormalized) log posterior or log joint probability density, usually specified via a function handle `fun`, the first input argument to `vbmc`.
 
   For a typical model-fitting problem, `fun` is a function that computes the (unnormalized) log posterior of an input parameter vector `x`, for a given dataset and model. The log posterior is computed as log likelihood plus log prior.
 
@@ -113,7 +113,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   X = vbmc(fun,X0,LB,UB,PLB,PUB,OPTIONS,data) 
   ```
 
-## Input arguments - domain
+## Input arguments - inference domain
 
 - #### How do I choose the starting point `X0`?
 
