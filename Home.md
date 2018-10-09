@@ -74,7 +74,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Sure. The VBMC installation  should be pretty straightforward, so write me in detail which problem you are having.
 
-## Input arguments - target function
+## Input arguments (target function)
 
 - #### What is the target function?
 
@@ -84,9 +84,9 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Wait, do I need a prior?
 
-  Yes, you do. For the marginal likelihood (model evidence) to make sense as a model comparison metric, you should use a *proper* prior (that is, a prior that integrates to 1). Horrible things happen if you compute the marginal likelihood with an improper or unnormalized prior. 
+  Yes, you do. For the marginal likelihood (model evidence) to make sense as a model comparison metric, you should use a *proper* prior (that is, a prior that integrates to 1). Horrible things happen if you compute the marginal likelihood with an improper or unnormalized prior. Since VBMC computes the ELBO, a lower bound to the (log) marginal lieklihood, you need a prior.
 
-  Also, a prior will come in handy to set plausible bounds for the parameters (see below).
+  Also, a prior will come in handy to set plausible bounds for the parameters (see [below](#how-do-i-choose-plb-and-pub)).
 
   A uniform bounded prior is okay (although not ideal), as long as you correctly normalize it.
 
@@ -122,7 +122,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   Constructing an inference algorithm which is robust under non-negligible amounts of noise is quite tricky, and venue for future work.
 
 
-## Input arguments - inference domain
+## Input arguments (inference domain)
 
 - #### How do I choose the starting point `X0`?
 
