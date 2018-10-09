@@ -25,7 +25,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Can I have parameters bounded only on one side?](#can-i-have-parameters-bounded-only-on-one-side)
   - [Can I set `LB = UB` for some variable to fix it to a given value?](#can-i-set-lb--ub-for-some-variable-to-fix-it-to-a-given-value)
   - [How do I choose `PLB` and `PUB`?](#how-do-i-choose-plb-and-pub)
-  - [How do I prevent BADS from evaluating certain inputs or regions of input space?](#how-do-i-prevent-bads-from-evaluating-certain-inputs-or-regions-of-input-space)
+  - [How do I prevent VBMC from evaluating certain inputs or regions of input space?](#how-do-i-prevent-vbmc-from-evaluating-certain-inputs-or-regions-of-input-space)
   - [Does VBMC support inference with integer parameters?](#does-vbmc-support-inference-with-integer-parameters)
 - [Output arguments](#output-arguments)
   - [How is `FVAL` computed?](#how-is-fval-computed)
@@ -190,21 +190,21 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   PUB = mu + 1.96*SD;
   ```
   
-- #### How do I prevent BADS from evaluating certain inputs or regions of input space?
+- #### How do I prevent VBMC from evaluating certain inputs or regions of input space?
 
-  If these regions can be identified by coordinate-wise ranges, use `LB` and `UB`. Otherwise, use the *barrier function* 
-  `NONBCON(X)` (non-bound constraints). Set `NONBCON` to return values greater than `0` for non-allowed values of `X`.
+  If these regions can be identified by coordinate-wise ranges, use `LB` and `UB`. 
+  Otherwise, use the [prior over parameters](#wait-do-i-need-a-prior) to *gradually* and continuously reduce the probability for those regions (but never to zero).
 
-  Do **not** have `FVAL(X)` return `Inf` or `NaN` for invalid inputs. BADS would simply crash (see [this question](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)). 
+  Do **not** have `FUN(X)` return `Inf`, `NaN` or `0` for invalid inputs.
+  VBMC would simply crash (see [this question](#vbmc-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)). 
 
-  Absolutely do **NOT** have `FVAL(X)` return an arbitrarily large number to enforce BADS to avoid certain regions. 
-  This strategy may seem innocent enough, but in fact it completely cripples BADS by making its models of the objective 
-  function nonsensical.
+  Absolutely do **NOT** have `FUN(X)` return an arbitrarily small number (such as `realmin`) to enforce VBMC to avoid certain regions.
+  This strategy may seem innocent enough, but in fact it may cripple VBMC by making its model of the target function nonsensical.
 
 - #### Does VBMC support inference with integer parameters?
 
   No, VBMC does not support integer parameters (that is, variables forced to be integers — or, more in general, constrained to discrete values).
-  Be aware that simple workarounds might break down the VBMC approximation, in particular the assumption that the underlying target function (the log posterior) is continuous and somewhat smooth.
+  Be aware that simple workarounds might break down the VBMC approximation, in particular the assumption that the underlying target function (the log posterior) is continuous and reasonably smooth.
 
 ## Output arguments
 
