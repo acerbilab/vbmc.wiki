@@ -49,7 +49,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - the gradient is unavailable;
   - the number of input parameters is up to about `D = 10` (*maybe* up to `20`, but not more).
 
-  If your likelihood function is fully analytical, VBMC is most likely not the best tool for your problem (see [below](#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)).
+  If your likelihood function is fully analytical — or, more generally, fast to evaluate —, VBMC is most likely not the best tool for your problem (see [below](#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)).
 
 - #### What do I do if VBMC is not suited for my problem?
 
@@ -98,13 +98,15 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   ```
 - #### How do I choose the starting point `X0`?
 
-  First of all, keep in mind that you should run VBMC from different starting points, as a sanity check for your solutions (see).
+  First of all, keep in mind that you should run VBMC from different starting points, as a sanity check for your solutions (see ...).
 
   A good starting point belongs to regions of high posterior probability density (even better, to *typical* regions).
-  Generally, a point in the vicinity of the mode of the posterior would represent a reasonable starting point.
-  You can find such points by running a few iterations of an optimizer first. Note that starting point cannot be *on* the bounds `LB` or `UB`. You can avoid this issue by constraining the preliminary optimization to be inside the plausible box, that is within `PLB` and `PUB`  (see also [below](#how-do-i-choose-plb-and-pub)).
+  Generally, a point in the vicinity of the mode of the posterior would represent a reasonable starting point (this is [not necessarily true in high dimension](https://www.inference.vc/high-dimensional-gaussian-distributions-are-soap-bubble/), but VBMC only operates in relatively low dimension).
+  You can find such points by running a few iterations of an optimizer first. 
 
-  You could use [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads) to perform the preliminary optimization inside the plausible box:
+  Note that a starting point cannot be *on* the bounds `LB` or `UB`. You can avoid this issue by constraining the preliminary optimization to be inside the plausible box, that is within `PLB` and `PUB`  (see also [below](#how-do-i-choose-plb-and-pub)).
+
+  For example, you can use [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads) to perform the preliminary optimization inside the plausible box, as follows:
   ```matlab
   % Pick starting point via a preliminary optimization with BADS
   nvars = numel(PLB);
