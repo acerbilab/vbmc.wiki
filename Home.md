@@ -118,34 +118,26 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### How do I choose `LB` and `UB`?
 
-  `LB` and `UB` are the *hard bounds* of the optimization. In theory, you could set them to the *mathematical* limits of 
-  your variables. However, using the mathematical limits of a variable is a [bad](https://youtu.be/jyaLZHiJJnE?t=7s) choice 
-  for optimization. Instead, we recommend to set them to no wider than their *physical* or *experimental* limits.
+  `LB` and `UB` are the *hard bounds* of the parameter space of the model of interest. These are *strict* inequalities, in that for any coordinate dimension `i`, `LB(i) < X(i) < UB(i)`. 
 
-  For example, suppose that you have a parameter `sigma` that represents the standard deviation (SD) of the 
-  movement endpoint of a subject in task in which people are asked to rapidly touch targets on a screen. *Mathematically*, 
-  `sigma`, being a SD, could go from `0` to `Inf`. 
-  However, in this case, it is physically unrealistic that people would have no motor noise. Instead, we set as `LB` our 
-  experimental lower bound, e.g., the resolution of our motion tracker device, or maybe one screen pixel. Similarly, it is 
-  physically impossible for people's pointing error to be larger than, say, the length of their forearms. In fact, we could 
-  set as `UB` the size of the screen.
+  You can set the hard bounds to the *support* of the posterior probability density (that is, the region with nonzero probability density). For each each coordinate dimension, the choice is between:
 
-  Importantly, do **not** set `LB` to `0` for variables that can only be positive. Choose a small, *experimentally 
-  meaningful* number. Do **not** pick extremely small numbers such as `eps` (which is about `1e-16`), unless they are 
-  justified in the context of your problem.
+  - unconstrained coordinates, specified with `LB(i) = -Inf` and `UB(i) = Inf`; or
+  - bounded coordinates, in which both `LB(i)` and `UB(i)` are finite (with `LB(i) < UB(i)`).
 
-- #### Does BADS support (partially) unconstrained optimization?
+`vbmc` does not currently support half-bounded parameters (that is, parameters for which one bound is finite and the other is `Inf`). If you have such parameter, fix the 'unbounded' half to some large value (e.g., the 99.9th percentile of the prior).
 
-  Yes and no. You can specify that a variable is (partially) unconstrained by setting its hard bounds to `-Inf` or `Inf`. 
-  
-  However, we encourage users to always set finite, *empirically meaningful* hard bounds (see the previous question).
-  Infinities are never empirically meaningful, unless perhaps [if you are in a black hole](https://en.wikipedia.org/wiki/Cosmic_censorship_hypothesis).
-  For this reason, support for infinite bounds might be removed in future versions of BADS.
+
+- #### Can I have parameters bounded only on one side?
+
+  Half-bounded parameters are coordinate dimensions for which one bound is finite and the other is infinite. At the moment, `vbmc` does not support half-bounded parameters.
+
+  If you need to set a half-bound constraint, fix the 'unbounded' half to some large but meaningful value (e.g., the 99.9th percentile of the prior). Do **not** set the unbounded half to some impossibly large value, with respect to the scale of your problem, otherwise `vbmc` is likely to fail.
+
 
 - #### Can I set `LB = UB` for some variable to fix it to a given value?
 
-  Yes, you can. *Fixed* variables are variables for which `X0`,`LB`,`UB`,`PLB`, and `PUB` are all equal. 
-  These variables will become constants, and BADS will internally run on an optimization problem with reduced dimensionality.
+  No — at the moment, `LB` and `UB` need to be distinct. This feature might be included in future versions of `vbmc`.
 
 - #### How do I choose `PLB` and `PUB`?
 
@@ -168,19 +160,10 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   This strategy may seem innocent enough, but in fact it completely cripples BADS by making its models of the objective 
   function nonsensical.
 
-- #### Does BADS support integer constraints?
+- #### Does VBMC support inference with integer parameters?
 
-  No, the current version of BADS does not support integer constraints (that is, variables forced to be integers). However, 
-  this feature might be included in future versions of BADS.
-
-  In the meanwhile, as a simple fix, you could adopt the following hack if you have a single integer variable `m`:
-
-    - make the parameter `m` continuous for the purpose of optimization;
-    - for a given parameter vector, evaluate separately the log likelihood at `floor(m)` and `ceil(m)`; 
-    - return the linearly interpolated value of the log likelihood;
-    - at the end of the optimization, either return `round(m)`, or evaluate your function (several times, if noisy) at both `floor(m)` and `ceil(m)` and pick the best.
-
-   Note that this will double the cost of each evaluation, so it is worth only if alternative solutions (such as looping over all values of `m`) would be computationally more expensive. Finally, this approach makes sense only if `m` is truly an integer (ordered and with an underlying metric), as opposed to merely a categorical variable.
+  No, VBMC does not support integer parameters (that is, variables forced to be integers — or, more in general, constrained to discrete values).
+  Be aware that simple workarounds might break down the VBMC approximation, in particular the assumption that the underlying target function (the log posterior) is continuous and somewhat smooth.
 
 - #### Does VBMC support inference with *noisy* (that is, *stochastic*) target functions?
 
