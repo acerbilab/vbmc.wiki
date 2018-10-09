@@ -51,13 +51,18 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   I would recommend VBMC for problems in which:
   - the target likelihood function is at least moderately expensive to compute (about 0.5 s or more per function evaluation);
   - the gradient is unavailable;
-  - the number of input parameters is up to about `D = 10` (*maybe* up to `20`, but not more).
+  - the number of input parameters is up to about `D = 10` (*maybe* up to `20`, but not more);
+  - the target posterior is reasonably smooth, such that it can be approximated by a Gaussian process (GP). This is generally difficult to know *a priori*, but you can look for telltale signs that the VBMC approximation is failing. 
 
   If your likelihood function is fully analytical — or, more generally, fast to evaluate —, VBMC is most likely not the best tool for your problem (see [below](#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)).
 
 - #### What do I do if VBMC is not suited for my problem?
 
   If the likelihood function is smooth and analytical, you should consider estimating the posterior via Markov Chain Monte Carlo, for example using probabilistic programming languages such as [Stan](http://mc-stan.org/) or [PyMC3](https://docs.pymc.io/).
+
+  If the likelihood function is computationally expensive *and* non-smooth (or it produces a pathological posterior), then, well, tough luck. In this case, you may see if revising your model, for example by changing the parameterization, produces a posterior landscape which is more compatible with VBMC.
+
+  If nothing works, you may give up on full (approximate) Bayesian inference, and resort instead to maximum-likelihood (or maximum-a-posteriori) estimation, using an optimization algorithm such as [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
 
 
 ## Installation
