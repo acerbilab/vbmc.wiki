@@ -89,16 +89,16 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Wait, do I need a prior?
 
-  Yes, you do. For the marginal likelihood (model evidence) to make sense as a model comparison metric, you should use a *proper* prior (that is, a prior that integrates to 1). Horrible things happen if you compute the marginal likelihood with an improper or unnormalized prior. Since VBMC computes the ELBO, a lower bound to the (log) marginal lieklihood, you need a prior.
+  Yes, you do. For the marginal likelihood (model evidence) to make sense as a model comparison metric, you should use a *proper* prior over the parameters (that is, a prior that integrates to 1). Horrible things happen if you compute the marginal likelihood with an improper or unnormalized prior. Since VBMC computes the ELBO, a lower bound to the (log) marginal lieklihood, you need a prior.
 
   Also, a prior will come in handy to set plausible bounds for the parameters (see [below](#how-do-i-choose-plb-and-pub)).
 
-  A uniform bounded prior is okay (although not ideal), as long as you correctly normalize it.
+  A uniform bounded prior over parameters is okay (although not ideal), as long as you correctly normalize it.
 
 - #### How do I specify the prior to VBMC?
 
   At the moment, VBMC does not have explicit knowledge of the prior. 
-  You pass to VBMC the target function `fun`, which is a handle to the log joint distribution, that is log likelihood plus log prior.
+  You pass to VBMC the target function `fun`, which is a black-box handle to the log joint distribution, that is log likelihood plus log prior.
 
   For this reason, VBMC does *not* automatically normalize the prior — that is up to you.
 
