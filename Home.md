@@ -15,6 +15,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [I am having trouble installing VBMC. Can you help?](#i-am-having-trouble-installing-vbmc-can-you-help)
 - [Input arguments](#input-arguments)
   - [What is the target function?](#what-is-the-target-function)
+  - [Wait, do I need a prior?](#wait-do-i-need-a-prior)
+  - [How do I specify the prior to VBMC?](#how-do-i-specify-the-prior-to-vbmc)
   - [My target function requires additional data/inputs. How do I pass them to VBMC?](#my-target-function-requires-additional-datainputs-how-do-i-pass-them-to-vbmc)
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
@@ -70,7 +72,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Sure. The VBMC installation  should be pretty straightforward, so write me in detail which problem you are having.
 
-## Input arguments
+## Input arguments - target function
 
 - #### What is the target function?
 
@@ -110,6 +112,9 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   ```matlab
   X = vbmc(fun,X0,LB,UB,PLB,PUB,OPTIONS,data) 
   ```
+
+## Input arguments - domain
+
 - #### How do I choose the starting point `X0`?
 
   First of all, keep in mind that you should run VBMC from different starting points, as a sanity check for your solutions (see ...).
