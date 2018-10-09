@@ -18,14 +18,15 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Wait, do I need a prior?](#wait-do-i-need-a-prior)
   - [How do I specify the prior to VBMC?](#how-do-i-specify-the-prior-to-vbmc)
   - [My target function requires additional data/inputs. How do I pass them to VBMC?](#my-target-function-requires-additional-datainputs-how-do-i-pass-them-to-vbmc)
+  - [Does VBMC support inference with noisy (that is, stochastic) target functions?](#does-vbmc-support-inference-with-noisy-that-is-stochastic-target-functions)
 - [Input arguments - inference domain](#input-arguments---inference-domain)
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
-  - [Does BADS support (partially) unconstrained optimization?](#does-bads-support-partially-unconstrained-optimization)
+  - [Can I have parameters bounded only on one side?](#can-i-have-parameters-bounded-only-on-one-side)
   - [Can I set `LB = UB` for some variable to fix it to a given value?](#can-i-set-lb--ub-for-some-variable-to-fix-it-to-a-given-value)
   - [How do I choose `PLB` and `PUB`?](#how-do-i-choose-plb-and-pub)
   - [How do I prevent BADS from evaluating certain inputs or regions of input space?](#how-do-i-prevent-bads-from-evaluating-certain-inputs-or-regions-of-input-space)
-  - [Does BADS support integer constraints?](#does-bads-support-integer-constraints)
+  - [Does VBMC support inference with integer parameters?](#does-vbmc-support-inference-with-integer-parameters)
 - [Output arguments](#output-arguments)
   - [How is `FVAL` computed?](#how-is-fval-computed)
   - [Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?](#why-do-you-estimate-fval-by-averaging-additional-function-evaluations-cant-you-return-the-gaussian-process-prediction-at-x)
@@ -113,6 +114,14 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   X = vbmc(fun,X0,LB,UB,PLB,PUB,OPTIONS,data) 
   ```
 
+- #### Does VBMC support inference with *noisy* (that is, *stochastic*) target functions?
+
+  A target function is *noisy* (or *stochastic*) if it can return different results when evaluated twice at the same point `x`. Conversely, a non-noisy target function is *deterministic*. Log likelihoods can be noisy when evaluated through simulation (e.g., via Monte Carlo methods).
+
+  Currently VBMC does *not* support noisy target functions as input.
+  Constructing an inference algorithm which is robust under non-negligible amounts of noise is quite tricky, and venue for future work.
+
+
 ## Input arguments - inference domain
 
 - #### How do I choose the starting point `X0`?
@@ -181,13 +190,6 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   No, VBMC does not support integer parameters (that is, variables forced to be integers — or, more in general, constrained to discrete values).
   Be aware that simple workarounds might break down the VBMC approximation, in particular the assumption that the underlying target function (the log posterior) is continuous and somewhat smooth.
-
-- #### Does VBMC support inference with *noisy* (that is, *stochastic*) target functions?
-
-  A target function is *noisy* (or *stochastic*) if it can return different results when evaluated twice at the same point `x`. Conversely, a non-noisy target function is *deterministic*. Log likelihoods can be noisy when evaluated through simulation (e.g., via Monte Carlo methods).
-
-  Currently VBMC does *not* support noisy target functions as input.
-  Constructing an inference algorithm which is robust under non-negligible amounts of noise is quite tricky, and venue for future work.
 
 ## Output arguments
 
