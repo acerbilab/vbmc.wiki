@@ -89,7 +89,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Wait, do I need a prior?
 
-  Yes, you do. For the marginal likelihood (model evidence) to make sense as a model comparison metric, you should use a *proper* prior over the parameters (that is, a prior that integrates to 1). Horrible things happen if you compute the marginal likelihood with an improper or unnormalized prior. Since VBMC computes the ELBO, a lower bound to the (log) marginal lieklihood, you need a prior.
+  Yes, you do. For the marginal likelihood (model evidence) to make sense as a model comparison metric, you should use a *proper* prior over the parameters (that is, a prior that integrates to 1). Horrible things happen if you compute the marginal likelihood with an improper or unnormalized prior. Since VBMC computes the ELBO, a lower bound to the (log) marginal likelihood, you need a prior.
 
   Also, a prior will come in handy to set plausible bounds for the parameters (see [below](#how-do-i-choose-plb-and-pub)).
 
@@ -172,23 +172,24 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### How do I choose `PLB` and `PUB`?
 
-  `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds of the inference. 
+  `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds, which denote a region of high posterior probability mass.
   Plausible bounds are used by VBMC to draw training points to construct the starting approximation of the posterior, and to initialize various hyperparameters of the algorithm, such as typical scales for the parameters. 
 
-  The plausible bounds need to be finite, and distinct from the hard bounds `LB` and `UB`. Choose the plausible bounds by thinking about the range in which you would expect most of the posterior probability mass to lie in, for each coordinate dimension.
+  The plausible bounds need to be finite, and distinct from the hard bounds `LB` and `UB`.
 
-  In the absence of other information, I would recommend to set the plausible range as the 95% percentile interval of the prior (that is, set `PLB` to the 2.5% percentile and `PUB` to the 97.5% percentile). 
+  In the absence of other information, I would recommend to set the plausible range as the ~68% percentile interval of the prior (that is, set `PLB` to the 15.87% percentile and `PUB` to the 84.13% percentile).
 
   For example, for a Gaussian prior with a given mean `mu` and standard deviation `SD`, this would amount to
   ```matlab
-  PLB = norminv(0.025,mu,SD);
-  PUB = norminv(0.975,mu,SD);
+  PLB = norminv(0.1587,mu,SD);
+  PUB = norminv(0.8413,mu,SD);
   ```
   which is about equivalent to
   ```matlab
-  PLB = mu - 1.96*SD;
-  PUB = mu + 1.96*SD;
+  PLB = mu - SD;
+  PUB = mu + SD;
   ```
+  Somewhat counter-intuitively, if in doubt about the location of a high posterior probability region, it is better to choose *narrower* plausible bounds than wide ones. The rationale is that the Gaussian process approximation built by VBMC might fail if the algorithm ends up sampling from a region with extremely low posterior probability, and this is more likely to happen if the plausible bounds are arbitrarily large.
   
 - #### How do I prevent VBMC from evaluating certain inputs or regions of input space?
 
