@@ -33,8 +33,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [How is `overhead` in `OUTPUT` defined?](#how-is-overhead-in-output-defined)
   - [What's in the undocumented outputs of VBMC?](#whats-in-the-undocumented-outputs-of-vbmc)
 - [Display](#display)
-  - [What are the quantities displayed by BADS during optimization?](#what-are-the-quantities-displayed-by-bads-during-optimization)
-  - [Sometimes as `Actions` during optimization I read `Train (fail)`. What does it mean?](#sometimes-as-actions-during-optimization-i-read-train-fail-what-does-it-mean)
+  - [What are the quantities displayed by VBMC during optimization?](#what-are-the-quantities-displayed-by-vbmc-during-the-variational-optimization)
+  - [I noticed that the series of displayed `Mean[ELBO]` values is *not* monotonically increasing. Shouldn't the ELBO keep increasing during the variational optimization?](#i-noticed-that-the-series-of-displayed-meanelbo-values-is-not-monotonically-increasing-shouldnt-the-elbo-keep-increasing-during-the-variational-optimization)
 - [Troubleshooting](#troubleshooting)
   - [BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)
   - [During optimization I received a warning that `The mesh attempted to expand above maximum size too many times`. What does it mean?](#during-optimization-i-received-a-warning-that-the-mesh-attempted-to-expand-above-maximum-size-too-many-times-what-does-it-mean)
@@ -177,7 +177,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   The plausible bounds need to be finite, and distinct from the hard bounds `LB` and `UB`.
 
-  In the absence of other information, I would recommend to set the plausible range as the ~68% percentile interval of the prior (that is, set `PLB` to the 15.87% percentile and `PUB` to the 84.13% percentile).
+  In the absence of other information, I would recommend to set the plausible range as the ~68.26% percentile interval of the prior (that is, set `PLB` to the 15.87% percentile and `PUB` to the 84.13% percentile).
 
   For example, for a Gaussian prior with a given mean `mu` and standard deviation `SD`, this would amount to
   ```matlab
