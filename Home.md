@@ -267,6 +267,19 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
 ## Troubleshooting
 
+- #### How can VBMC fail, and what do I do?
+
+  VBMC can fail in *many* ways, some of which blatant, some which harder to detect — similarly to other inference methods such as Markov Chain Monte Carlo. For this reason, you always need to check and validate the solutions found by VBMC. 
+
+  We list here the major failure modes, and possible solutions:
+
+  - In the simplest case, the VBMC algorithm fails to converge within the allotted budget of target function evaluations.
+    - This is easy to detect (look at `EXITFLAG` or at the `OUTPUT` structure). There may be several distinct reasons for failure of convergence (see below).
+  - VBMC converges, but the variational optimization has only found a *local* optimum.
+    - You cannot detect this issue by looking at a *single* VBMC run. For this reason, I recommend to run several VBMC runs from different starting points (at least 2-4) and compare the solutions (see Example 4 in the [VBMC tutorial](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m)).
+  - Multiple runs of VBMC converge to pretty much the same variational solution, which fails to capture some aspects of the true posterior.
+    - This problem has no obvious solution, in that it is intrinsic to the fact that we are using an approximation that it may deviate from the true posterior. For example, variational posteriors, for how the variational objective is defined, tend to underestimate the true uncertainty of the posterior.
+
 - #### VBMC crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?
 
   This error means that your target function has returned `Inf`, `NaN`, or a complex number. You should check your code and understand why it returned a non-finite or complex value.
@@ -300,7 +313,8 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 - #### Thanks, but I think I will stick to point estimates for now.
 
   Fair enough — just be aware that you may be missing important features of your model and data, and your estimates and predictions might be way overconfident.
-  By the way, if you only want to find point estimates, you might have a look at our method for efficient Bayesian optimization, [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
+
+  If you only care about finding point estimates, you might want to have a look at our method for efficient Bayesian optimization, [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
 
 - #### Are you planning to port VBMC to other languages?
 
