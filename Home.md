@@ -230,7 +230,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   `elbo_sd` is the uncertainty (standard deviation) on the *second part* of the above approximation. In variational inference, there is no direct way to know how far the ELBO is from the true log marginal likelihood (which would be the error of the first part).
 
-  You can use `elbo` as a metric for model selection, with `elbo_sd` providing one of several diagnostics of convergence. You should not trust solutions with a fairly large uncertainty (say, `elbo_sd >> 0.1`).
+  You can use `elbo` as a metric for model selection, with `elbo_sd` providing one of several diagnostics of convergence. You should not trust solutions with a fairly large uncertainty (say, `elbo_sd` >> 0.1).
 
 - #### How is `overhead` in `OUTPUT` defined?
 
@@ -287,11 +287,17 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
 ## Miscellanea
 
-- #### This is interesting, but shouldn't we ideally compute full posterior distributions?
+- #### This is interesting, but why is it better than just using point estimates? (e.g., maximum-likelihood or maximum-a-posteriori)
 
-  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#which-kind-of-problems-is-bads-suited-for)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models. Stay tuned.
+  There are several reasons for which having access to the full posterior is desirable:
+  - Knowing the uncertainty in the parameter estimates;
+  - Making overall better model predictions (that is, more accurate and more calibrated) — for example, if the posterior is asymmetric or multi-modal, it is badly characterized by a single point estimate and model predictions can be unreasonably confident (in other words, overfit);
+  - Understanding features of the model, such as trade-offs between parameters, which may not be obvious.
 
-- #### Are you planning to port BADS to other languages?
+  Also, the log model evidence (as approximated by its lower bound, the ELBO) is a principled metric for Bayesian model comparison that takes into account goodness of fit and actual model complexity. With point estimates, you can only compute simple metrics such as Akaike's Information Criterion (AIC) or the "Bayesian" Information Criterion (BIC), which know very little about the structure of your model.
 
-  There is a plan to port BADS to Python, although there is no roadmap for that yet. It will depend on several factors, 
-  primarily whether I can find someone to help me along the way. See also [here](https://github.com/lacerbi/bads#bads-for-other-programming-languages) for updates.
+  Nonetheless, if you still think that you only need point estimates, you might want to have a look at our method for efficient Bayesian optimization, [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
+
+- #### Are you planning to port VBMC to other languages?
+
+  I would like to port VBMC to Python, but there is a lot to be done for this to happen. See also [here](https://github.com/lacerbi/vbmc#vbmc-for-other-programming-languages) for updates.
