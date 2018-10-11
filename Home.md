@@ -246,25 +246,23 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 ## Display
 
-- #### What are the quantities displayed by BADS during optimization?
+- #### What are the quantities displayed by VBMC during the variational optimization?
 
-  If `OPTIONS.Display` is set to `iter`, BADS displays the traces of several optimization quantities:
+  If `OPTIONS.Display` is set to `iter`, VBMC displays the traces of several quantities:
     - the `iteration` number;
-    - the number of objective function evaluations `f-count`; 
-    - the value of `f(x)` at the *incumbent* (current point); 
-    - the normalized `MeshScale` size (that is, the POLL size parameter normalized to the [*plausible box*](#how-do-i-choose-plb-and-pub));
-    - the current optimization stage and method (POLL or SEARCH, search type, and whether the are successful);
-    - additional actions (such as re-training the Gaussian process).
+    - the number of target function evaluations `f-count`; 
+    - the current estimate of the mean of the ELBO, `Mean[ELBO]`;
+    - the uncertainty (standard deviation) on the current estimate of the ELBO, `Std[ELBO]`;
+    - the change in variational posterior from the previous iteration, measured in terms of symmetrized Kullback-Leibler (KL) divergence between the two variational posteriors, `sKL`;
+    - the number of components of the current variational mixture `K`;
+    - a metric of `convergence` of the current solution (values less than 1 are *necessary* for convergence, but not sufficient);
+    - additional actions (such as starting and ending of the warm-up stage).
 
-   If the objective function is [noisy](#noisy-objective-function), instead of `f(x)` BADS will report the expected value `E[f(x)]` and its standard deviation `SD[f(x)]` at the incumbent, both estimated via the current Gaussian process model.
+- #### I noticed that the series of displayed `Mean[ELBO]` values is *not* monotonically increasing. Shouldn't the ELBO keep increasing during the variational optimization?
 
-- #### I noticed that the series of displayed `ELBO` values is *not* monotonically increasing. Shouldn't the ELBO keep increasing during the variational optimization?
+  Well spotted, but nothing to worry about. VBMC keeps updating its *estimate* of the ELBO, which means that this value may *decrease* across iterations, and sometimes (especially at the beginning) it will oscillate.
+This is part of the normal functioning of VBMC. However, if the ELBO keeps oscillating wildly even at later stages in the inference, you may be in trouble (see [below](#troubleshooting)).
 
-  Well spotted, but nothing to worry about. BADS keeps updating the estimate of `E[f(x)]` at the incumbent, which means that occasionally this value will *increase* across iterations, and sometimes it will oscillate for a few iterations. Also, if the noise is large, the Gaussian process approximation might occasionally fail, leading to outlier estimates for `E[f(x)]` (which should then recover in the subsequent iterations). All of this is part of the normal functioning of BADS.
-
-- #### Sometimes as `Actions` during optimization I read `Train (fail)`. What does it mean?
-
-  It means that BADS was unable to refit the Gaussian process model to the current local training set, usually due to numerical issues. Occasional failures are not reason of concern, in particular at the beginning or towards the end of the optimization. However, if a large number of training attempts are systematically failing, it might mean that BADS is having trouble. Sometimes this can be fixed by changing the problem parameterization, or perhaps there are other issues with the model.
 
 ## Troubleshooting
 
