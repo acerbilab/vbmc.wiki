@@ -269,7 +269,7 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
 - #### How can VBMC fail, and what do I do?
 
-  VBMC can fail in *many* ways, some of which blatant, some which harder to detect — similarly to other inference methods such as Markov Chain Monte Carlo. For this reason, you always need to check and validate the solutions found by VBMC. 
+  VBMC can fail in *many* ways, some of which blatant, some which harder to detect — similarly to other inference methods such as Markov Chain Monte Carlo. For this reason, you should always check and validate the solutions found by VBMC. 
 
   We list here the major failure modes, and possible solutions:
 
@@ -277,8 +277,16 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
     - This is easy to detect (look at `EXITFLAG` or at the `OUTPUT` structure). There may be several distinct reasons for failure of convergence (see below).
   - VBMC converges, but the variational optimization has only found a *local* optimum.
     - You cannot detect this issue by looking at a *single* VBMC run. For this reason, I recommend to run several VBMC runs from different starting points (at least 2-4) and compare the solutions (see Example 4 in the [VBMC tutorial](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m)).
-  - Multiple runs of VBMC converge to pretty much the same variational solution, which fails to capture some aspects of the true posterior.
-    - This problem has no obvious solution, in that it is intrinsic to the fact that we are using an approximation that it may deviate from the true posterior. For example, variational posteriors, for how the variational objective is defined, tend to underestimate the true uncertainty of the posterior.
+  - Multiple runs of VBMC converge to pretty much the same variational solution, which fails to capture important aspects of the true posterior.
+    - This problem has no obvious solution, in that it is intrinsic to the fact that we are using an approximation that it may deviate from the true posterior. For example, variational posteriors, for how the variational objective is defined, tend to underestimate the true uncertainty of the posterior. You can use [*posterior predictive checks*](https://stats.stackexchange.com/questions/115157/what-are-posterior-predictive-checks-and-what-makes-them-useful) to gain confidence that the found solution makes sensible predictions, also in terms of calibration.
+
+- #### VBMC warned me that the `Returned variational solution may have not converged.` What should I do?
+
+  Lack of convergence is reported when VBMC reaches the maximum number of function evaluations, but the variational solution has not stabilized according to the reliability index. To understand better what's going on, and how you could solve this issue, have a look at the VBMC trace across iterations:
+
+  - On average, `Mean[ELBO]` has been increasing while `Std[ELBO]` has been decreasing over the last iterations, with some fluctuations. This suggests that VBMC is converging, it probably just needs more iterations. Restart VBMC using the returned solution as starting point, for a better initialization of the algorithm, and possibly increase `OPTIONS.MaxFunEvals`.
+
+  - `Mean[ELBO]` and `Std[ELBO]` have been fluctuating wildly across iterations. This suggests that VBMC cannot build a reasonable Gaussian process (GP) approximation of the target posterior. There could be a number of reasons for that, but in many cases, the GP approximation is failing because VBMC has accidentally sampled one or a few points with *extremely* low posterior probability density. Because of these points, the GP approximation ends up having a very high output scale parameter (that is, the GP models a wildly fluctuating function). Sometimes, starting with a *narrower* plausible range, which only includes a region of (relatively) high posterior probability mass, is enough to prevent this kind of divergence.
 
 - #### VBMC crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?
 
