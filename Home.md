@@ -266,46 +266,23 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
 ## Troubleshooting
 
-- #### BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?
+- #### VBMC crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?
 
-  This error means that your objective function has returned `Inf`, `NaN`, or a complex number. You should check your code 
-  and understand why it returned a non-finite or complex value.
+  This error means that your target function has returned `Inf`, `NaN`, or a complex number. You should check your code and understand why it returned a non-finite or complex value.
 
   `Inf`s and `NaN`s often arise because there are outcomes in your dataset (e.g., responses in a trial) to which 
   the tested model assigns a probability of `0` (usually due to numerical truncation). `log(0)` yields `-Inf`, 
-  which is then propagated. In these cases, we recommend to make the model more robust by forcing all outcomes (e.g., the 
-  likelihood associated with each trial) to have a minimum non-null probability, such as `sqrt(eps)` or some other small 
-  value. This should not be necessary if the model already includes a non-zero *lapse rate*.
+  which is then propagated. In these cases, we recommend to make the model more robust by forcing all outcomes (e.g., the likelihood associated with each trial) to have a minimum non-null probability, such as `sqrt(eps)` or some other small value. This should not be necessary if the model already includes a non-zero *lapse rate*.
 
-  Complex numbers usually arise because you are taking either a `log` or a `sqrt` of a negative number (of a quantity that 
-  should not be negative). You might be setting wrong bounds for your variables, or maybe there are indexing issues.
+  Complex numbers usually arise because you are taking either a `log` or a `sqrt` of a negative number (of a quantity that should not be negative). You might be setting wrong bounds for your variables, or maybe there are indexing issues.
 
-  Note that some MATLAB optimizers, such as `fmincon`, are robust to `Inf`s and `NaN`s and just keep going, avoiding the 
-  problematic region. However, we believe this is dangerous as it might hide deeper issues with the model implementation.
+  Note that some MATLAB optimizers, such as `fmincon`, are robust to `Inf`s and `NaN`s and just keep going, avoiding the problematic region in parameter space. For this reason, you might have been able to fit the same models before with an optimizer, without encountering errors. However, ignoring errors in the likelihood can be dangerous as it might hide deeper issues with the model implementation.
 
-- #### During optimization I received a warning that `The mesh attempted to expand above maximum size too many times`. What does it mean?
+- #### I have been running VBMC from the same starting point, but I get different results each time. Is something wrong?
 
-  It means that *probably* your `PLB` or `PUB` bounds are too narrow; try widening them.
-  If these are already as wide as `LB` and `UB`, it might be that your hard bounds are too narrow.
+  Nothing is wrong per se. VBMC uses stochastic optimization, so results will differ between different runs, even with the same initial condition `X0`. The question is whether the returned `elbo` or variational posterior `vp` vary *substantially* across runs from the same starting point. If so, it might be a sign that your posterior landscape is particularly difficult.
 
-  If you do not think that this is the case, you can disable this warning by setting `OPTIONS.MeshOverflowsWarning = Inf`.
-
-- #### I am passing a `NONBCON` function handle to BADS, but I get an error that `NONBCON should be a function handle that takes a matrix X as input and returns a column vector of bound violations`. What am I doing wrong?
-
-  Most likely, your `NONBCON` accepts only a *vector* input and returns a scalar, whereas you should be sure that it takes a *matrix* input, and returns a vector of constraint violations. 
-
-  For example, suppose that your input variables need to be ordered, such that `X(1) <= X(2)` and `X(2) <= X(3)`. Then you 
-  should set
-  ```matlab
-  NONBCON = @(X) X(:,1) > X(:,2) | X(:,2) > X(:,3);
-  ```
-  whereas `NONBCON = @(X) X(1) > X(2) | X(2) > X(3)` would yield an error.
-
-- #### I have been running BADS with a *deterministic* objective function from the *same* starting point, but I get different results each time. Is something wrong?
-
-  Nothing is wrong per se. BADS is a stochastic optimizer, so results may differ between different runs, even with the same initial condition `X0`. If the returned `FVAL` varies *substantially* across runs from the same starting point, it might be a sign that your function landscape is particularly difficult. If `FVAL` is similar across runs, but the returned optimum `X` varies substantially, it is a sign that your function has a plateau or ridge, with trade-offs between parameters.
-
-  If you want to have reproducible results (and this advice applies beyond BADS), we recommend to fix MATLAB's random seed to some known quantity via `rng` (e.g., setting it to the run number).
+  If you want to have reproducible results (and this advice applies beyond VBMC), I recommend to fix MATLAB's random seed to some known quantity via `rng` (e.g., setting it to the run number).
 
 
 ## Miscellanea
