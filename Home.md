@@ -42,6 +42,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [I have been running BADS with a deterministic objective function from the same starting point, but I get different results each time. Is something wrong?](#i-have-been-running-bads-with-a-deterministic-objective-function-from-the-same-starting-point-but-i-get-different-results-each-time-is-something-wrong)
 - [Miscellanea](#miscellanea)
   - [This is interesting, but why is it better than just using point estimates? (e.g., maximum-likelihood or maximum-a-posteriori)](#this-is-interesting-but-why-is-it-better-than-just-using-point-estimates-eg-maximum-likelihood-or-maximum-a-posteriori)
+  - [Thanks, but I think I will stick to point estimates for now.](#thanks-but-i-think-i-will-stick-to-point-estimates-for-now)
   - [Are you planning to port VBMC to other languages?](#are-you-planning-to-port-vbmc-to-other-languages)
 
 ## General
