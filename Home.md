@@ -10,7 +10,6 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - [General](#general)
   - [Which kind of problems is VBMC suited for?](#which-kind-of-problems-is-vbmc-suited-for)
   - [What do I do if VBMC is not suited for my problem?](#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)
-  - [I already use BADS. How do I run VBMC?]()
 - [Installation](#installation)
   - [Where can I download VBMC?](#where-can-i-download-vbmc)
   - [Which MATLAB toolboxes or external packages does VBMC require?](#which-matlab-toolboxes-or-external-packages-does-vbmc-require)
@@ -43,6 +42,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [VBMC crashes saying that `The returned function value must be a finite real-valued scalar.` What do I do?](#vbmc-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)
   - [I have been running VBMC from the same starting point, but I get different results each time. Is something wrong?](#i-have-been-running-vbmc-from-the-same-starting-point-but-i-get-different-results-each-time-is-something-wrong)
 - [Miscellanea](#miscellanea)
+  - [I already use BADS. How do I run VBMC?]()
   - [This is interesting, but why is it better than just using point estimates? (e.g., maximum-likelihood or maximum-a-posteriori)](#this-is-interesting-but-why-is-it-better-than-just-using-point-estimates-eg-maximum-likelihood-or-maximum-a-posteriori)
   - [Thanks, but I think I will stick to point estimates for now.](#thanks-but-i-think-i-will-stick-to-point-estimates-for-now)
   - [Are you planning to port VBMC to other languages?](#are-you-planning-to-port-vbmc-to-other-languages)
@@ -66,15 +66,6 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   If the likelihood function is computationally expensive *and* non-smooth (or it produces a pathological posterior), then, well, tough luck. In this case, you may see if revising your model, for example by changing the parameterization, produces a posterior landscape which is more compatible with the approximations used by VBMC.
 
   Alternatively, you may give up on full (approximate) Bayesian inference, and resort instead to maximum-likelihood (or maximum-a-posteriori) estimation, using an efficient optimization algorithm such as [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
-
-- #### I already run BADS on my problem. How do I run VBMC?
-
-  The interface of VBMC is very similar to the one of BADS, and you may only need minor or even no changes to run VBMC on your problem. Note that:
-
-  - Unlike BADS, *plausible bounds* (`PLB` and `PUB`) in VBMC need to be distinct from the hard bounds `LB` and `UB` (see [here](#how-do-i-choose-plb-and-pub)).
-  - Also, hard bounds in VBMC have slightly [different meaning and constraints](#how-do-i-choose-lb-and-ub).
-  - The target function `fun` of VBMC is a [log posterior density](#what-is-the-target-function) — that is, [you have to specify a prior](#wait-do-i-need-a-prior);
-  - You can use as starting point `x0` for VBMC the result of a [preliminary optimization](#how-do-i-choose-the-starting-point-x0) with BADS, to ensure you are starting from a region of high posterior density.
 
 ## Installation
 
@@ -318,6 +309,15 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
 
 ## Miscellanea
+
+- #### I already run BADS on my problem. How do I run VBMC?
+
+  The interface of VBMC is very similar to the one of BADS, and you may only need minor or even no changes to run VBMC on your problem. Note that:
+
+  - Unlike BADS, *plausible bounds* (`PLB` and `PUB`) in VBMC need to be distinct from the hard bounds `LB` and `UB` (see [here](#how-do-i-choose-plb-and-pub)).
+  - Also, hard bounds in VBMC have slightly [different meaning and constraints](#how-do-i-choose-lb-and-ub).
+  - The target function `fun` of VBMC is a [log posterior density](#what-is-the-target-function) — that is, [you have to specify a prior](#wait-do-i-need-a-prior);
+  - You can use as starting point `x0` for VBMC the result of a [preliminary optimization](#how-do-i-choose-the-starting-point-x0) with BADS, to ensure you are starting from a region of high posterior density.
 
 - #### This is interesting, but why is it better than just using point estimates? (e.g., maximum-likelihood or maximum-a-posteriori)
 
