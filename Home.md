@@ -289,14 +289,17 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
 - #### This is interesting, but why is it better than just using point estimates? (e.g., maximum-likelihood or maximum-a-posteriori)
 
-  There are several reasons for which having access to the full posterior is desirable:
+  There are several reasons for which having access to the full Bayesian posterior is desirable:
   - Knowing the uncertainty in the parameter estimates;
   - Making overall better model predictions (that is, more accurate and more calibrated) — for example, if the posterior is asymmetric or multi-modal, it is badly characterized by a single point estimate and model predictions can be unreasonably confident (in other words, you may overfit);
   - Understanding features of the model, such as trade-offs between parameters, which may not be obvious.
 
   Also, the log model evidence (as approximated by its lower bound, the ELBO) is a principled metric for Bayesian model comparison that takes into account goodness of fit and actual model complexity. With point estimates, you can only compute simple metrics such as Akaike's Information Criterion (AIC) or the "Bayesian" Information Criterion (BIC), which know very little about the structure of your model.
 
-  Nonetheless, if you still think that you only need point estimates, you might want to have a look at our method for efficient Bayesian optimization, [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
+- #### Thanks, but I think I will stick to point estimates for now.
+
+  Fair enough — just be aware that you may be missing important features of your model and data, and your estimates and predictions might be way overconfident.
+  By the way, if you only want to find point estimates, you might have a look at our method for efficient Bayesian optimization, [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
 
 - #### Are you planning to port VBMC to other languages?
 
