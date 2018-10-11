@@ -209,11 +209,18 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 ## Output arguments
 
-- #### How is `FVAL` computed?
+- #### What is `vp` and what do I do with it?
 
-  `FVAL` is the (estimated) value of the objective function at `X`, the returned optimum. 
+  `vp` is a MATLAB structure that represents the variational posterior (an approximation of the true posterior) computed by the VBMC inference algorithm.
 
-  For a deterministic (not-noisy) objective, this is simply `FUN(X)`, where `FUN` is the objective function handle. For a [noisy objective](#what-is-a-noisy-objective-function), `FVAL` is an estimate obtained by averaging several evaluations of `FUN(X)`, whose number is defined by `OPTIONS.NoiseFinalSamples` (default is `OPTIONS.NoiseFinalSamples = 10`).
+  You can query and manipulate the variational posterior with the following functions:
+  - `vbmc_rnd`: generate random samples from the variational posterior;
+  - `vbmc_pdf`: evaluate the probability density of the variational posterior at a given point;
+  - `vbmc_moments`: compute mean and covariance matrix of the variational posterior;
+  - `vbmc_mode`: compute the mode of the variational posterior (that is, the maximum-a-posteriori or MAP estimate);
+  - `vbmc_kldiv`: compute Kullback-Leibler divergence between two variational posteriors.
+
+  You can see several usage examples in the VBMC tutorial [here](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m).
 
 - #### Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?
 
