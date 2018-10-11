@@ -79,7 +79,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Sure. The VBMC installation  should be pretty straightforward, so write me in detail which problem you are having.
 
-## Input arguments (target function)
+## Input arguments (target function: `fun`)
 
 - #### What is the target function?
 
