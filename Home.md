@@ -211,7 +211,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### What is `vp` and what do I do with it?
 
-  `vp` is a MATLAB structure that represents the variational posterior (an approximation of the true posterior) computed by the VBMC inference algorithm.
+  `vp` is a MATLAB structure that represents the variational posterior — an approximation of the true posterior — computed by the VBMC inference algorithm.
 
   You can query and manipulate the variational posterior with the following functions:
   - `vbmc_rnd`: generate random samples from the variational posterior;
@@ -222,13 +222,16 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   You can see several usage examples in the VBMC tutorial [here](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m).
 
-- #### Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?
+- #### What are `elbo` and `elbo_sd`?
 
-  Glad that you asked. Yes, in theory we could use the Gaussian process (GP) mean prediction at `X`.
-  However, the GP prediction can occasionally fail, sometimes subtly. 
-  While this mismatch is not a major problem *during* optimization, it could potentially introduce hard-to-detect but 
-  substantial biases in `FVAL`, which could have catastrophic effects for model selection. 
-  For this reason, we chose a more conservative approach for estimating `FVAL`.
+  `elbo` is the variational Expected Lower BOund estimated by VBMC, that is an approximation of a lower bound on the log marginal likelihood (or log model evidence). Note that there are two levels of approximation: 
+  - variational inference computes the ELBO, which is a lower bound on the log marginal likelihood;
+  - VBMC estimates the ELBO using a GP surrogate of the true posterior and Bayesian quadrature.
+
+  `elbo_sd` is the uncertainty (standard deviation) on the *second part* of the above approximation. In variational inference, there is no direct way to know how far the ELBO is from the true log marginal likelihood (which would be the error of the first part).
+
+  You can use `elbo` as a metric for model selection, with `elbo_sd` providing one of several diagnostics of convergence. You should not trust solutions with a fairly large uncertainty (say, `elbo_sd > 0.1`).
+
 
 - #### How is `overhead` in `OUTPUT` defined?
 
