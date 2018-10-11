@@ -42,7 +42,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [VBMC crashes saying that `The returned function value must be a finite real-valued scalar.` What do I do?](#vbmc-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)
   - [I have been running VBMC from the same starting point, but I get different results each time. Is something wrong?](#i-have-been-running-vbmc-from-the-same-starting-point-but-i-get-different-results-each-time-is-something-wrong)
 - [Miscellanea](#miscellanea)
-  - [I already use BADS. How do I run VBMC?]()
+  - [I already run BADS on my problem. How do I run VBMC?](#i-already-run-bads-on-my-problem-how-do-i-run-vbmc)
   - [This is interesting, but why is it better than just using point estimates? (e.g., maximum-likelihood or maximum-a-posteriori)](#this-is-interesting-but-why-is-it-better-than-just-using-point-estimates-eg-maximum-likelihood-or-maximum-a-posteriori)
   - [Thanks, but I think I will stick to point estimates for now.](#thanks-but-i-think-i-will-stick-to-point-estimates-for-now)
   - [Are you planning to port VBMC to other languages?](#are-you-planning-to-port-vbmc-to-other-languages)
