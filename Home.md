@@ -54,7 +54,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - the target likelihood function is at least moderately expensive to compute (about 0.5 s or more per function evaluation);
   - the gradient is unavailable;
   - the number of input parameters is up to about `D = 10` (*maybe* up to `20`, but not more);
-  - the target posterior is continuous and reasonably smooth, such that it can be approximated by a Gaussian process (GP) with a smooth kernel. This is generally difficult to know *a priori*, but you can look for [telltale signs](...) that the VBMC approximation is failing. 
+  - the target posterior is continuous and reasonably smooth, such that it can be approximated by a Gaussian process (GP) with a smooth kernel. This is generally difficult to know *a priori*, but you can look for [telltale signs](#vbmc-warned-me-that-the-returned-variational-solution-may-have-not-converged-what-should-i-do) that the VBMC approximation is failing. 
 
   If your likelihood function is fully analytical — or, more generally, fast to evaluate —, VBMC is most likely not the best tool for your problem (see [below](#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)).
 
@@ -133,7 +133,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### How do I choose the starting point `X0`?
 
-  First of all, keep in mind that you should run VBMC from different starting points, as a [sanity check](...) for your solutions.
+  First of all, keep in mind that you should run VBMC from different starting points, as a [sanity check](#how-can-vbmc-fail-how-do-i-find-out-and-how-do-i-fix-it) for your solutions.
 
   A good starting point belongs to regions of high posterior probability density (even better, to *typical* regions).
   Generally, a point in the vicinity of the mode of the posterior would represent a reasonable starting point (this is [not necessarily true in high dimension](https://www.inference.vc/high-dimensional-gaussian-distributions-are-soap-bubble/), but VBMC only operates in relatively low dimension).
