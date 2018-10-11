@@ -19,7 +19,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [How do I specify the prior to VBMC?](#how-do-i-specify-the-prior-to-vbmc)
   - [My target function requires additional data/inputs. How do I pass them to VBMC?](#my-target-function-requires-additional-datainputs-how-do-i-pass-them-to-vbmc)
   - [Does VBMC support inference with noisy (that is, stochastic) target functions?](#does-vbmc-support-inference-with-noisy-that-is-stochastic-target-functions)
-- [Input arguments (inference domain: `x0`,`LB`,`UB`,`PLB`,`PUB`)](#input-arguments-inference-domain)
+- [Input arguments (domain: `x0`,`LB`,`UB`,`PLB`,`PUB`)](input-arguments-domain-x0lbubplbpub)
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
   - [Can I have parameters bounded only on one side?](#can-i-have-parameters-bounded-only-on-one-side)
@@ -127,7 +127,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   Constructing an inference algorithm which is robust under non-negligible amounts of noise is quite tricky, and venue for future work.
 
 
-## Input arguments (inference domain: `x0`,`LB`,`UB`,`PLB`,`PUB`)
+## Input arguments (domain: `x0`,`LB`,`UB`,`PLB`,`PUB`)
 
 - #### How do I choose the starting point `X0`?
 
