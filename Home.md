@@ -1,6 +1,7 @@
 # VBMC: Frequently Asked Questions
 
 This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
+
 If you have questions not covered here, please feel free to ask me at luigi.acerbi@gmail.com (putting 'VBMC' in the subject of the email).
 
 
