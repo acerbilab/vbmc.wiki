@@ -230,8 +230,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   `elbo_sd` is the uncertainty (standard deviation) on the *second part* of the above approximation. In variational inference, there is no direct way to know how far the ELBO is from the true log marginal likelihood (which would be the error of the first part).
 
-  You can use `elbo` as a metric for model selection, with `elbo_sd` providing one of several diagnostics of convergence. You should not trust solutions with a fairly large uncertainty (say, `elbo_sd > 0.1`).
-
+  You can use `elbo` as a metric for model selection, with `elbo_sd` providing one of several diagnostics of convergence. You should not trust solutions with a fairly large uncertainty (say, `elbo_sd >> 0.1`).
 
 - #### How is `overhead` in `OUTPUT` defined?
 
@@ -239,12 +238,10 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   For VBMC test problems and examples, you will find that the reported overhead is astronomical, which is expected since for demonstration purposes we are using simple analytical functions which are extremely fast to evaluate.
 
-- #### What's in the undocumented outputs of BADS?
+- #### What's in the undocumented outputs of `vbmc`?
 
-  BADS currently has two undocumented outputs, `OPTIMSTATE` and `GPSTRUCT`. The former contains a large number of fields 
-  related to the state of the optimization, whereas the latter contains information about the GP model. As of now, these 
-  structs are returned for debugging purposes, and we are not providing explicit support. 
-  Future versions of BADS might change the interface or the internal structure of these outputs.
+  `vbmc` currently has two undocumented outputs, `optimState` and `stats`. The former contains a large number of   fields related to the internal state of the VBMC algorithm, whereas the latter contains detailed information and statistics about each iteration. As of now, these structs are returned for development of the algorithm and debugging purposes, and no explicit support is provided. 
+  Future versions of VBMC might change the interface or the internal structure of these outputs.
 
 
 ## Display
