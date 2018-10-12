@@ -220,7 +220,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - `vbmc_pdf`: evaluate the probability density of the variational posterior at a given point;
   - `vbmc_moments`: compute mean and covariance matrix of the variational posterior;
   - `vbmc_mode`: compute the mode of the variational posterior (that is, the maximum-a-posteriori or MAP estimate);
-  - `vbmc_kldiv`: compute Kullback-Leibler divergence between two variational posteriors.
+  - `vbmc_kldiv`: compute Kullback-Leibler divergence between two variational posteriors;
+  - `vbmc_isavp`: check whether the input is a variational posterior struct from VBMC.
 
   You can see several usage examples in the VBMC tutorial [here](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m).
 
