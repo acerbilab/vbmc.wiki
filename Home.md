@@ -318,7 +318,8 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
   - Unlike BADS, *plausible bounds* (`PLB` and `PUB`) in VBMC need to be distinct from the hard bounds `LB` and `UB` (see [here](#how-do-i-choose-plb-and-pub)).
   - Also, hard bounds in VBMC have slightly [different meaning and constraints](#how-do-i-choose-lb-and-ub).
   - The target function `fun` of VBMC is a [log posterior density](#what-is-the-target-function) — that is, [you have to specify a prior](#wait-do-i-need-a-prior);
-  - You can use as starting point `x0` for VBMC the result of a [preliminary optimization](#how-do-i-choose-the-starting-point-x0) with BADS, to ensure you are starting from a region of high posterior density.
+  - You can use as starting point `x0` for VBMC the result of a [preliminary optimization](#how-do-i-choose-the-starting-point-x0) with BADS, to ensure you are starting from a region of high posterior density;
+  - Unlike BADS, VBMC does not currently support inference with [noisy target functions](#does-vbmc-support-inference-with-noisy-that-is-stochastic-target-functions).
 
 - #### This is interesting, but why is it better than just using point estimates? (e.g., maximum-likelihood or maximum-a-posteriori)
 
