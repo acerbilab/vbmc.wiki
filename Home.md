@@ -2,6 +2,8 @@
 
 This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
 
+For a VBMC tutorial with detailed examples, see [vbmc_examples.m](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m).
+
 If you have questions not covered here, please feel free to ask me at luigi.acerbi@gmail.com (putting 'VBMC' in the subject of the email).
 
 
