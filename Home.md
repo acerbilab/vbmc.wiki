@@ -15,6 +15,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - [Installation](#installation)
   - [Where can I download VBMC?](#where-can-i-download-vbmc)
   - [Which MATLAB toolboxes or external packages does VBMC require?](#which-matlab-toolboxes-or-external-packages-does-vbmc-require)
+  - [Which version of MATLAB do I need?](#which-version-of-matlab-do-i-need)
   - [I am having trouble installing VBMC. Can you help?](#i-am-having-trouble-installing-vbmc-can-you-help)
 - [Input arguments (target function: `fun`)](#input-arguments-target-function-fun)
   - [What is the target function?](#what-is-the-target-function)
@@ -78,6 +79,10 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - #### Which MATLAB toolboxes or external packages does VBMC require?
 
   At the moment, VBMC requires MATLAB's [Optimization Toolbox](https://www.mathworks.com/products/optimization.html)™ and possibly the [Statistics and Machine Learning Toolbox](https://www.mathworks.com/products/statistics.html)™. If I receive enough requests, I might remove dependency from these toolboxes in future versions of VBMC.
+
+- #### Which version of MATLAB do I need?
+
+  VBMC has been tested successfully on MATLAB versions starting from R2014a onwards. It might be able to run on earlier version (in which case, please do let me know).
 
 - #### I am having trouble installing VBMC. Can you help?
 
