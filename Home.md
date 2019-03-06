@@ -82,7 +82,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Which version of MATLAB do I need?
 
-  VBMC has been tested successfully on MATLAB versions starting from R2014a onwards. It might be able to run on earlier version (in which case, please do let me know).
+  VBMC has been tested successfully on MATLAB versions starting from R2014a onwards. It might be able to run on earlier versions (in which case, please do let me know).
 
 - #### I am having trouble installing VBMC. Can you help?
 
