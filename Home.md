@@ -134,7 +134,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Currently, VBMC does not *officially* support noisy target functions as input, although if you look under the hood you may find options to activate `UncertaintyHandling` for noisy targets (similarly to the [BADS optimization algorithm](#i-already-run-bads-on-my-problem-how-do-i-run-vbmc)).
 
-Testing that the inference algorithm is robust under non-negligible amounts of noise is ongoing work.
+  Testing that the inference algorithm is robust under non-negligible amounts of noise is ongoing work.
 If you are planning to use VBMC on noisy target densities, please get in touch with me; I might be able to provide some directions.
 
 
