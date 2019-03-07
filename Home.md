@@ -132,8 +132,9 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   A target function is *noisy* (or *stochastic*) if it can return different results when evaluated twice at the same point `x`. Conversely, a non-noisy target function is *deterministic*. Log likelihoods can be noisy when evaluated through simulation (e.g., via Monte Carlo methods).
 
-  Currently, VBMC does not *officially* support noisy target functions as input, although if you look under the hood you may find options to activate `UncertaintyHandling` for noisy targets (similarly to the BADS optimization algorithm). However, using VBMC on noisy target densities is entirely at your own risk.
-  Testing that the inference algorithm is robust under non-negligible amounts of noise is ongoing work.
+  Currently, VBMC does not *officially* support noisy target functions as input, although if you look under the hood you may find options to activate `UncertaintyHandling` for noisy targets (similarly to the BADS optimization algorithm).
+If you are planning to use VBMC on noisy target densities, please get in touch with me; I might be able to provide some directions.
+Testing that the inference algorithm is robust under non-negligible amounts of noise is ongoing work.
 
 
 ## Input arguments (domain: `x0`,`LB`,`UB`,`PLB`,`PUB`)
