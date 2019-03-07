@@ -137,6 +137,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   Testing that the inference algorithm is robust under non-negligible amounts of noise is ongoing work.
 If you are planning to use VBMC on noisy target densities, please get in touch with me; I might be able to provide some directions.
 
+  Also, please do not try and fix stochasticity in the target log density by a trick such as fixing the random seed generator `rng` at each function call. This is not what you want to do (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
+
 
 ## Input arguments (domain: `x0`,`LB`,`UB`,`PLB`,`PUB`)
 
