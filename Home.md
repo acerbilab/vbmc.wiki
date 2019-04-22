@@ -234,6 +234,8 @@ If you are planning to use VBMC on noisy target densities, please get in touch w
   - `vbmc_kldiv`: compute Kullback-Leibler divergence between two variational posteriors;
   - `vbmc_isavp`: check whether the input is a variational posterior struct from VBMC.
 
+  Also, if you have a struct or cell array which stores multiple variational posteriors (e.g., `vp{1}`,`vp{2}`,...), you can call `vbmc_diagnostics` to run some convergence tests.
+
   You can see several usage examples in the VBMC tutorial [here](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m).
 
 - #### What are `elbo` and `elbo_sd`?
@@ -289,7 +291,7 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
   - In the simplest case, the VBMC algorithm fails to converge within the allotted budget of target function evaluations.
     - This is easy to detect (look at `EXITFLAG` or at the `OUTPUT` structure). There may be several distinct reasons for failure of convergence (see below).
   - VBMC converges, but the variational optimization has only found a *local* optimum.
-    - You cannot detect this issue by looking at a *single* VBMC run. For this reason, I recommend to run several VBMC runs from different starting points (at least 2-4) and compare the solutions (see Example 4 in the [VBMC tutorial](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m)).
+    - You cannot detect this issue by looking at a *single* VBMC run. For this reason, I recommend to run several VBMC runs from different starting points (at least 3-4) and compare the solutions, for example via visual inspection of the posteriors and using the `vbmc_diagnostics` function (see also Example 4 in the [VBMC tutorial](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m)).
   - Multiple runs of VBMC converge to pretty much the same variational solution, which fails to capture important aspects of the true posterior.
     - This problem has no obvious solution, in that it is intrinsic to the fact that we are using an approximation that it may deviate from the true posterior. For example, variational posteriors, for how the variational objective is defined, tend to underestimate the true uncertainty of the posterior. You can use [*posterior predictive checks*](https://stats.stackexchange.com/questions/115157/what-are-posterior-predictive-checks-and-what-makes-them-useful) to gain confidence that the found solution makes sensible predictions, also in terms of calibration.
 
