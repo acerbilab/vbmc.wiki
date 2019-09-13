@@ -96,6 +96,25 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   For a typical model-fitting problem, `fun` is a function that computes the (unnormalized) log posterior of an input parameter vector `x`, for a given dataset and model. The log posterior is computed as log likelihood plus log prior.
 
+- #### I do not have a likelihood function. Can I still use VBMC?
+
+  For the results of VBMC to make sense, you really need a likelihood (and a prior; see [below](#wait-do-i-need-a-prior)).
+
+  However, sometimes you might already have a likelihood, and you just do not know about it. For example, suppose you are fitting a model via *least squares*, such that your target loss function is defined as:
+  ```matlab
+  loss = @(data_x,data_y,x) sum(f(data_x,x) - data_y).^2;
+  ```
+  where `f` returns an array of model predictions for model parameters `x` and data `data_x`, and `data_y` is an array of observed responses. You can transform the above equation in a log likelihood as:
+  ```matlab
+  function ll = log_likelihood(x,data_x,data_y) 
+    sigma2 = exp(2*x(end));      % Extract sigma^2 from log sigma parameterization
+    N = size(data_y,1);          % Number of trials (rows of y)
+    x_orig = x(1:end-1);         % Original parameter vector (without sigma)
+    ll = 0.5*sum(f(data_x,x_orig) - data_y).^2/(sigma2) - 0.5*N*log(2*pi*sigma2);
+  end
+  ```
+  where we have added `log(sigma)` as an additional model parameter at the end of the parameter vector `x_orig` (the logarithmic representation is convenient to ensure that `sigma` is positive). `sigma` is the standard deviation of the observed values `data_y` with respect to the model predictions `f(data_x,x)`. The last line defines the log likelihood of a series of observations corrupted by Gaussian noise. Note that maximizing the log likelihood is equivalent to minimizing the quadratic loss defined above.
+
 - #### Wait, do I need a prior?
 
   Yes, you do. For the marginal likelihood (model evidence) to make sense as a model comparison metric, you should use a *proper* prior over the parameters (that is, a prior that integrates to 1). Horrible things happen if you compute the marginal likelihood with an improper or unnormalized prior. Since VBMC computes the ELBO, a lower bound to the (log) marginal likelihood, you need a prior.
@@ -129,7 +148,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Alternatively, VBMC can take additional inputs after `OPTIONS` (the seventh argument). Any additional input is passed to the target function. In this case, you would write
   ```matlab
-  X = vbmc(fun,X0,LB,UB,PLB,PUB,OPTIONS,data) 
+  vbmc(fun,X0,LB,UB,PLB,PUB,OPTIONS,data) 
   ```
 
 - #### Does VBMC support inference with *noisy* (that is, *stochastic*) target functions?
