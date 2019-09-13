@@ -102,14 +102,18 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Also, a prior will come in handy to set plausible bounds for the parameters (see [below](#how-do-i-choose-plb-and-pub)).
 
-  A uniform bounded prior over parameters is okay (although not ideal), as long as you correctly normalize it.
+  A uniform bounded prior over parameters is okay (although not ideal), as long as you correctly normalize it. 
 
 - #### How do I specify the prior to VBMC?
 
   At the moment, VBMC does not have explicit knowledge of the prior. 
   You pass to VBMC the target function `fun`, which is a black-box handle to the log joint distribution, that is log likelihood plus log prior.
 
-  For this reason, VBMC does *not* automatically normalize the prior — that is up to you.
+  For this reason, VBMC does *not* automatically normalize the prior — that is up to you. For example, for a uniform prior you would have:
+  ```matlab
+  fun = @(x) log_likelihood(x) - sum(log(UB - LB));
+  ```
+  where `log_likelihood` is the handle to the log likelihood function, and the second term represents the log prior (uniform over the range).
 
 - #### My target function requires additional data/inputs. How do I pass them to VBMC?
 
