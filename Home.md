@@ -97,6 +97,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   For a typical model-fitting problem, `fun` is a function that computes the (unnormalized) log posterior of an input parameter vector `x`, for a given dataset and model. The log posterior is computed as log likelihood plus log prior.
 
+  If you are unsure, see the following questions for more information about the likelihood function and the prior.
+
 - #### I do not have a likelihood function, but another loss function. Can I still use VBMC?
 
   For the results of VBMC to make sense, you really need a likelihood (and a prior; see [below](#wait-do-i-need-a-prior)).
