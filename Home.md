@@ -19,6 +19,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [I am having trouble installing VBMC. Can you help?](#i-am-having-trouble-installing-vbmc-can-you-help)
 - [Input arguments (target function: `fun`)](#input-arguments-target-function-fun)
   - [What is the target function?](#what-is-the-target-function)
+  - [I do not have a likelihood function, but another loss function. Can I still use VBMC?](#i-do-not-have-a-likelihood-function-but-another-loss-function-can-i-still-use-vbmc)
   - [Wait, do I need a prior?](#wait-do-i-need-a-prior)
   - [How do I specify the prior to VBMC?](#how-do-i-specify-the-prior-to-vbmc)
   - [My target function requires additional data/inputs. How do I pass them to VBMC?](#my-target-function-requires-additional-datainputs-how-do-i-pass-them-to-vbmc)
