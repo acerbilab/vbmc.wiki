@@ -96,11 +96,11 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   For a typical model-fitting problem, `fun` is a function that computes the (unnormalized) log posterior of an input parameter vector `x`, for a given dataset and model. The log posterior is computed as log likelihood plus log prior.
 
-- #### I do not have a likelihood function. Can I still use VBMC?
+- #### I do not have a likelihood function, but another loss function. Can I still use VBMC?
 
   For the results of VBMC to make sense, you really need a likelihood (and a prior; see [below](#wait-do-i-need-a-prior)).
 
-  However, sometimes you might already have a likelihood, and you just do not know about it. For example, suppose you are fitting a model via *least squares*, such that your target loss function is defined as:
+  However, sometimes you might already almost have a likelihood, and you just do not know about it. For example, suppose you are fitting a model via *least squares*, such that your target is a quadratic loss function defined as:
   ```matlab
   loss = @(data_x,data_y,x) sum(f(data_x,x) - data_y).^2;
   ```
@@ -113,7 +113,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
     ll = 0.5*sum(f(data_x,x_orig) - data_y).^2/(sigma2) - 0.5*N*log(2*pi*sigma2);
   end
   ```
-  where we have added `log(sigma)` as an additional model parameter at the end of the parameter vector `x_orig` (the logarithmic representation is convenient to ensure that `sigma` is positive). `sigma` is the standard deviation of the observed values `data_y` with respect to the model predictions `f(data_x,x)`. The last line defines the log likelihood of a series of observations corrupted by Gaussian noise. Note that maximizing the log likelihood is equivalent to minimizing the quadratic loss defined above.
+  where we have added `log(sigma)` as an additional model parameter at the end of the parameter vector `x_orig` (the logarithmic representation is convenient to ensure that `sigma` is positive). `sigma` is the standard deviation of the observed values `data_y` with respect to the model predictions `f(data_x,x)` (that is, the standard deviation of the residuals). The last line defines the log likelihood of a series of observations corrupted by Gaussian noise. Note that maximizing `log_likelihood` with respect to `x` is equivalent to minimizing the quadratic loss defined above.
 
 - #### Wait, do I need a prior?
 
