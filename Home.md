@@ -113,7 +113,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
     sigma2 = exp(2*x(end));      % Extract sigma^2 from log sigma parameterization
     N = size(data_y,1);          % Number of trials (rows of y)
     x_orig = x(1:end-1);         % Original parameter vector (without sigma)
-    ll = 0.5*sum(f(data_x,x_orig) - data_y).^2/(sigma2) - 0.5*N*log(2*pi*sigma2);
+    ll = -0.5*sum(f(data_x,x_orig) - data_y).^2/(sigma2) - 0.5*N*log(2*pi*sigma2);
   end
   ```
   where we have added `log(sigma)` as an additional model parameter at the end of the parameter vector `x_orig` (the logarithmic representation is convenient to ensure that `sigma` is positive). `sigma` is the standard deviation of the observed values `data_y` with respect to the model predictions `f(data_x,x)` (that is, the standard deviation of the residuals). The last line defines the log likelihood of a series of observations corrupted by Gaussian noise. Note that maximizing `log_likelihood` with respect to `x` is equivalent to minimizing the quadratic loss defined above.
