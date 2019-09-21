@@ -105,7 +105,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   However, sometimes you might already almost have a likelihood, and you just do not know about it. For example, suppose you are fitting a model via *least squares*, such that your target is a quadratic loss function defined as:
   ```matlab
-  loss = @(data_x,data_y,x) sum(f(data_x,x) - data_y).^2;
+  loss = @(data_x,data_y,x) sum((f(data_x,x) - data_y).^2);
   ```
   where `f` returns an array of model predictions for model parameters `x` and data `data_x`, and `data_y` is an array of observed responses. You can transform the above equation in a log likelihood as:
   ```matlab
