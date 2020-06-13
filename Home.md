@@ -305,7 +305,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Can I use *any* technique to estimate a noisy log-likelihood?
 
-  Kind of. Whatever estimation technique you use, VBMC expects the estimates of the log-likelihood (or log-joint) to be unbiased and normally-distributed, with an available estimate of the standard deviation. [*Inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs) is a technique that checks all these boxes. The *synthetic likelihood* (SL) method could also work.
+  Kind of. Whatever estimation technique you use, VBMC expects the estimates of the log-likelihood (or log-joint) to be approximately unbiased and normally-distributed, with an available estimate of the standard deviation. [*Inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs) is a technique that checks all these boxes. The *synthetic likelihood* (SL) method could also work.
 
 - #### How do I estimate the standard deviation of the noisy log-likelihood?
 
