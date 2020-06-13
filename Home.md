@@ -258,6 +258,7 @@ If you are planning to use VBMC on noisy target densities, please get in touch w
   - `vbmc_moments`: compute mean and covariance matrix of the variational posterior;
   - `vbmc_mode`: compute the mode of the variational posterior (that is, the maximum-a-posteriori or MAP estimate);
   - `vbmc_kldiv`: compute Kullback-Leibler divergence between two variational posteriors;
+  - `vbmc_mtv`: compute marginal total variation distance between two variational posteriors;
   - `vbmc_isavp`: check whether the input is a variational posterior struct from VBMC.
 
   Also, if you have a struct or cell array which stores multiple variational posteriors (e.g., `vp{1}`,`vp{2}`,...), you can call `vbmc_diagnostics` to run some convergence tests.
