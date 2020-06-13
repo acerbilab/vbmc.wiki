@@ -282,7 +282,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### What's a noisy target function?
 
-  A target function is *noisy* (or *stochastic*) if it can return different results when evaluated twice at the same point `x`. Conversely, a non-noisy target function is *deterministic*. Log likelihoods can be noisy when evaluated through simulation (e.g., via Monte Carlo methods). Another way to say it is that `fun` returns *noisy* observations of the true underlying log-joint (unnormalized log posterior).
+  A target function is *noisy* (or *stochastic*) if it returns *noisy* observations of the true underlying log-joint (unnormalized log posterior). Conversely, a non-noisy target function is *deterministic*. Log likelihoods can be noisy when evaluated through simulation (e.g., via Monte Carlo methods).
 
   Starting from v1.0 (June 2020), VBMC offers support for noisy target functions as input, as explained below.
 
@@ -290,7 +290,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   No. In order to perform inference with a noisy target function, you need to:
   - manually set `OPTIONS.SpecifyTargetNoise` to `true`; 
-  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation (SD) of the log-joint evaluation at `X`. See Example 5 in [vbmc_examples.m](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m) for further information.
+  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation (SD) of the log-joint evaluation at `X`. See [below](https://github.com/lacerbi/vbmc/wiki#how-do-i-estimate-the-standard-deviation-of-the-noisy-log-likelihood) and Example 5 in [vbmc_examples.m](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m) for further information.
 
 - #### Does VBMC automatically infer the amount of noise in the target function?
 
@@ -302,12 +302,13 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### How do I estimate the standard deviation of the noisy log-likelihood?
 
-  If you use [*inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs), the algorithm returns the variability of the estimate as second output. Just ensure that the variability is returned as *standard deviation* (SD) and not as the variance (for this, you may have to change some options of `ibslike`).
+  If you use [*inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs), the algorithm returns the variability of the estimate as second output. Just ensure that the variability is returned as *standard deviation* (SD) and not as the variance (depending on the implementation, you may have to change some options of `ibslike`).
 
-  Otherwise, you can estimate the SD via bootstrap or similar approaches.
+  Otherwise, you can also estimate the SD via bootstrap or similar approaches.
 
+- Wait, can I just remove stochasticity by fixing the random seed at each function call?
 
-  Also, please do not try and fix stochasticity in the target log density by a trick such as fixing the random seed generator `rng` at each function call. This is not what you want to do (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
+  No, that is a silly idea. This approach might *freeze* the noise, but would not remove it (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
 
 
 ## Display
