@@ -306,7 +306,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Otherwise, you can also estimate the SD via bootstrap or similar approaches.
 
-- Wait, can I just remove stochasticity by fixing the random seed at each function call?
+- #### Wait, can I just remove stochasticity by fixing the random seed at each function call?
 
   No, that is a silly idea. This approach might *freeze* the noise, but would not remove it (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
 
