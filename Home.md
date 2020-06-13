@@ -290,14 +290,21 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   No. In order to perform inference with a noisy target function, you need to:
   - manually set `OPTIONS.SpecifyTargetNoise` to `true`; 
-  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation of the log-joint evaluation at `X`. See Example 5 in [vbmc_examples.m](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m) for further information.
+  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation (SD) of the log-joint evaluation at `X`. See Example 5 in [vbmc_examples.m](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m) for further information.
 
 - #### Does VBMC automatically infer the amount of noise in the target function?
 
-  No. See above.
+  No. See [above](https://github.com/lacerbi/vbmc/wiki#does-vbmc-automatically-detect-that-the-target-function-is-noisy).
 
-, although if you look under the hood you may find options to activate `UncertaintyHandling` for noisy targets (similarly to the [BADS optimization algorithm](#i-already-run-bads-on-my-problem-how-do-i-run-vbmc))
+- #### Can I use any technique to estimate a noisy log-likelihood?
 
+  Kind of. Whatever estimation technique you use, VBMC expects the estimates of the log-likelihood (or log-joint) to be unbiased and normally-distributed, with an available estimate of the standard deviation. [*Inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs) is a technique that checks all these boxes. The *synthetic likelihood* (SL) method could also work.
+
+- #### How do I estimate the standard deviation of the noisy log-likelihood?
+
+  If you use [*inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs), the algorithm returns the variability of the estimate as second output. Just ensure that the variability is returned as *standard deviation* (SD) and not as the variance (for this, you may have to change some options of `ibslike`).
+
+  Otherwise, you can estimate the SD via bootstrap or similar approaches.
 
 
   Also, please do not try and fix stochasticity in the target log density by a trick such as fixing the random seed generator `rng` at each function call. This is not what you want to do (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
