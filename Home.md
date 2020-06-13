@@ -391,7 +391,7 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
   - Also, hard bounds in VBMC have slightly [different meaning and constraints](#how-do-i-choose-lb-and-ub).
   - The target function `fun` of VBMC is a [log posterior density](#what-is-the-target-function) — that is, [you have to specify a prior](#wait-do-i-need-a-prior);
   - You can use as starting point `x0` for VBMC the result of a [preliminary optimization](#how-do-i-choose-the-starting-point-x0) with BADS, to ensure you are starting from a region of high posterior density;
-  - Unlike BADS, at the moment VBMC does not *officially* support inference with [noisy target functions](#does-vbmc-support-inference-with-noisy-that-is-stochastic-target-functions);
+  - VBMC supports inference with noisy target functions, but it has more requirements than in BADS (see [this section](#noisy-target-function));
   - Finally, VBMC does not offer a special support for circular or periodic coordinates, such as angles — just treat them as normal bounded coordinates, setting hard bounds on the length of one period (e.g, `LB = 0` and `UB = 2*pi`).
 
 - #### This is interesting, but why is it better than just using point estimates? (e.g., maximum-likelihood or maximum-a-posteriori)
