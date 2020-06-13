@@ -43,6 +43,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Does VBMC automatically infer the amount of noise in the target function?](#does-vbmc-automatically-infer-the-amount-of-noise-in-the-target-function)
   - [Can I use *any* technique to estimate a noisy log-likelihood?](#can-i-use-any-technique-to-estimate-a-noisy-log-likelihood)
   - [How do I estimate the standard deviation of the noisy log-likelihood?](#how-do-i-estimate-the-standard-deviation-of-the-noisy-log-likelihood)
+  - [How large can the noise be to perform successful inferences with VBMC?](#how-large-can-the-noise-be-to-perform-successful-inferences-with-vbmc)
   - [Wait, can I just remove stochasticity by fixing the random seed at each function call?](#wait-can-i-just-remove-stochasticity-by-fixing-the-random-seed-at-each-function-call)
 - [Display](#display)
   - [What are the quantities displayed by VBMC during optimization?](#what-are-the-quantities-displayed-by-vbmc-during-the-variational-optimization)
@@ -313,9 +314,9 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Otherwise, you can also estimate the SD via bootstrap or similar approaches.
 
-- #### How large can the noise be for performing successful inferences with VBMC?
+- #### How large can the noise be to perform successful inferences with VBMC?
 
-  While VBMC has been shown to handle correctly up to a fairly large amount of noise (SD ~ 7 points in the modal region), ideally you want the SD of the noise in the log-likelihood to be around 1, and probably not larger than ~3, at least in the area covered by a meaningful fraction of posterior probability mass.
+  While VBMC has been shown to handle correctly up to a fairly large amount of observation noise (SD ~ 7 points in the modal region), ideally you want the SD of the noise in the log-likelihood to be around 1, and probably not larger than ~3, at least in the area covered by a meaningful fraction of posterior probability mass.
 
 - #### Wait, can I just remove stochasticity by fixing the random seed at each function call?
 
