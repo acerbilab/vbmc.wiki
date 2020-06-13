@@ -313,6 +313,10 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Otherwise, you can also estimate the SD via bootstrap or similar approaches.
 
+- #### How large can the noise be for performing successful inferences with VBMC?
+
+  While VBMC has been shown to handle correctly up to a fairly large amount of noise (SD ~ 7 points in the modal region), ideally you want the SD of the noise in the log-likelihood to be around 1, and probably not larger than ~3, at least in the area covered by a meaningful fraction of posterior probability mass.
+
 - #### Wait, can I just remove stochasticity by fixing the random seed at each function call?
 
   No, that is a silly idea. This approach might *freeze* the noise, but would not remove it (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
