@@ -5,6 +5,6 @@
 - [Input arguments (domain)](#input-arguments-domain-x0lbubplbpub)
 - [Output arguments](#output-arguments)
 - [Noisy target function](#noisy-target-function)
-- [Troubleshooting](#troubleshooting)
 - [Display](#display)
+- [Troubleshooting](#troubleshooting)
 - [Miscellanea](#miscellanea)
