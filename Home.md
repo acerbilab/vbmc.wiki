@@ -298,7 +298,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   No. In order to perform inference with a noisy target function, you need to:
   - manually set `OPTIONS.SpecifyTargetNoise` to `true`; 
-  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation (SD) of the log-joint evaluation at `X`. See [below](https://github.com/lacerbi/vbmc/wiki#how-do-i-estimate-the-standard-deviation-of-the-noisy-log-likelihood) and Example 5 in [vbmc_examples.m](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m) for further information.
+  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation (SD) of the log-joint evaluation at `X`. See [below](https://github.com/lacerbi/vbmc/wiki#how-do-i-estimate-the-standard-deviation-of-the-noisy-log-likelihood) and Example 5 in the [VBMC tutorial](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m) for further information.
 
 - #### Does VBMC automatically infer the amount of noise in the target function?
 
