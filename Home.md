@@ -156,15 +156,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Does VBMC support inference with *noisy* (that is, *stochastic*) target functions?
 
-  A target function is *noisy* (or *stochastic*) if it can return different results when evaluated twice at the same point `x`. Conversely, a non-noisy target function is *deterministic*. Log likelihoods can be noisy when evaluated through simulation (e.g., via Monte Carlo methods).
-
-  Currently, VBMC does not *officially* support noisy target functions as input, although if you look under the hood you may find options to activate `UncertaintyHandling` for noisy targets (similarly to the [BADS optimization algorithm](#i-already-run-bads-on-my-problem-how-do-i-run-vbmc)).
-
-  Testing that the inference algorithm is robust under non-negligible amounts of noise is ongoing work.
-If you are planning to use VBMC on noisy target densities, please get in touch with me; I might be able to provide some directions.
-
-  Also, please do not try and fix stochasticity in the target log density by a trick such as fixing the random seed generator `rng` at each function call. This is not what you want to do (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
-
+  Yes, as of v1.0 (June 2020). See [this section](#noisy-target-function) for more information.
 
 ## Input arguments (domain: `x0`,`LB`,`UB`,`PLB`,`PUB`)
 
@@ -286,6 +278,30 @@ If you are planning to use VBMC on noisy target densities, please get in touch w
   `vbmc` currently has two undocumented outputs, `optimState` and `stats`. The former contains a large number of   fields related to the internal state of the VBMC algorithm, whereas the latter contains detailed information and statistics about each iteration. As of now, these structs are returned for development of the algorithm and debugging purposes, and no explicit support is provided. 
   Future versions of VBMC might change the interface or the internal structure of these outputs.
 
+## Noisy target function
+
+- #### What's a noisy target function?
+
+  A target function is *noisy* (or *stochastic*) if it can return different results when evaluated twice at the same point `x`. Conversely, a non-noisy target function is *deterministic*. Log likelihoods can be noisy when evaluated through simulation (e.g., via Monte Carlo methods). Another way to say it is that `fun` returns *noisy* observations of the true underlying log-joint (unnormalized log posterior).
+
+  Starting from v1.0 (June 2020), VBMC offers support for noisy target functions as input, as explained below.
+
+- #### Does VBMC automatically detect that the target function is noisy?
+
+  No. In order to perform inference with a noisy target function, you need to:
+  - manually set `OPTIONS.SpecifyTargetNoise` to `true`; 
+  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation of the log-joint evaluation at `X`. See Example 5 in [vbmc_examples.m](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m) for further information.
+
+- #### Does VBMC automatically infer the amount of noise in the target function?
+
+  No. See above.
+
+, although if you look under the hood you may find options to activate `UncertaintyHandling` for noisy targets (similarly to the [BADS optimization algorithm](#i-already-run-bads-on-my-problem-how-do-i-run-vbmc))
+
+
+
+  Also, please do not try and fix stochasticity in the target log density by a trick such as fixing the random seed generator `rng` at each function call. This is not what you want to do (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
+
 
 ## Display
 
@@ -305,7 +321,6 @@ If you are planning to use VBMC on noisy target densities, please get in touch w
 
   Well spotted, but nothing to worry about. VBMC keeps updating its *estimate* of the ELBO, which means that this value may *decrease* across iterations, and sometimes (especially at the beginning) it will oscillate.
 This is part of the normal functioning of VBMC. However, if the ELBO keeps oscillating wildly even at later stages in the inference, you may be in trouble (see [below](#troubleshooting)).
-
 
 ## Troubleshooting
 
