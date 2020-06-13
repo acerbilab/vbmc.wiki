@@ -37,6 +37,13 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [What are `elbo` and `elbo_sd`?](#what-are-elbo-and-elbo_sd)
   - [How is `overhead` in `OUTPUT` defined?](#how-is-overhead-in-output-defined)
   - [What's in the undocumented outputs of VBMC?](#whats-in-the-undocumented-outputs-of-vbmc)
+- [Noisy target function](#noisy-target-function)
+  - [What's a noisy target function?](#whats-a-noisy-target-function)
+  - [Does VBMC automatically detect that the target function is noisy?](#does-vbmc-automatically-detect-that-the-target-function-is-noisy)
+  - [Does VBMC automatically infer the amount of noise in the target function?](#does-vbmc-automatically-infer-the-amount-of-noise-in-the-target-function)
+  - [Can I use *any* technique to estimate a noisy log-likelihood?](#can-i-use-any-technique-to-estimate-a-noisy-log-likelihood)
+  - [How do I estimate the standard deviation of the noisy log-likelihood?](#how-do-i-estimate-the-standard-deviation-of-the-noisy-log-likelihood)
+  - [Wait, can I just remove stochasticity by fixing the random seed at each function call?](#wait-can-i-just-remove-stochasticity-by-fixing-the-random-seed-at-each-function-call)
 - [Display](#display)
   - [What are the quantities displayed by VBMC during optimization?](#what-are-the-quantities-displayed-by-vbmc-during-the-variational-optimization)
   - [I noticed that the series of displayed `Mean[ELBO]` values is *not* monotonically increasing. Shouldn't the ELBO keep increasing during the variational optimization?](#i-noticed-that-the-series-of-displayed-meanelbo-values-is-not-monotonically-increasing-shouldnt-the-elbo-keep-increasing-during-the-variational-optimization)
@@ -296,7 +303,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   No. See [above](https://github.com/lacerbi/vbmc/wiki#does-vbmc-automatically-detect-that-the-target-function-is-noisy).
 
-- #### Can I use any technique to estimate a noisy log-likelihood?
+- #### Can I use *any* technique to estimate a noisy log-likelihood?
 
   Kind of. Whatever estimation technique you use, VBMC expects the estimates of the log-likelihood (or log-joint) to be unbiased and normally-distributed, with an available estimate of the standard deviation. [*Inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs) is a technique that checks all these boxes. The *synthetic likelihood* (SL) method could also work.
 
