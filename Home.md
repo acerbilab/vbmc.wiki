@@ -267,7 +267,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### What are `elbo` and `elbo_sd`?
 
-  `elbo` is the variational Expected Lower BOund estimated by VBMC, that is an approximation of a lower bound on the log marginal likelihood (or log model evidence). Note that there are two levels of approximation: 
+  `elbo` is the variational Evidence Lower BOund estimated by VBMC, that is an approximation of a lower bound on the log marginal likelihood (or log model evidence). Note that there are two levels of approximation: 
   - variational inference computes the ELBO, which is a lower bound on the log marginal likelihood;
   - VBMC estimates the ELBO using a GP surrogate of the true posterior and Bayesian quadrature.
 
