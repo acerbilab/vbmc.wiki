@@ -64,7 +64,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - #### Which kind of problems is VBMC suited for?
 
   I would recommend VBMC for problems in which:
-  - the target likelihood function is at least moderately expensive to compute (about 0.5 s or more per function evaluation);
+  - the target likelihood function is at least moderately expensive to compute (at least ~0.1 s or more per function evaluation);
   - the gradient is unavailable;
   - the number of input parameters is up to about `D = 10` (*maybe* up to `20`, but not more);
   - the target posterior is continuous and reasonably smooth, such that it can be approximated by a Gaussian process (GP) with a smooth kernel. This is generally difficult to know *a priori*, but you can look for [telltale signs](#vbmc-warned-me-that-the-returned-variational-solution-may-have-not-converged-what-should-i-do) that the VBMC approximation is failing. 
