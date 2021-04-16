@@ -64,7 +64,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - #### Which kind of problems is VBMC suited for?
 
   I would recommend VBMC for problems in which:
-  - you can estimate the target likelihood function, either numerically or stochastically (e.g., via simulation, see [below]());
+  - you can calculate an estimate of the target (log) likelihood function, which can be deterministic or noisy (see [below](#noisy-target-function));
   - the target likelihood function is at least moderately expensive to compute (at least ~0.1 s or more per function evaluation);
   - the gradient may be unavailable;
   - the number of input parameters is up to about `D = 10` (*maybe* up to `20`, but not more);
