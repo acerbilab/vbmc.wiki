@@ -4,8 +4,7 @@ This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant 
 
 For a VBMC tutorial with detailed examples, see [vbmc_examples.m](https://github.com/acerbilab/vbmc/blob/master/vbmc_examples.m).
 
-If you have questions not covered here, please feel free to ask me at luigi.acerbi@helsinki.fi (putting 'VBMC' in the subject of the email).
-
+If you have questions not covered here, please feel free to ask in the lab [Discussions forum](https://github.com/orgs/acerbilab/discussions).
 
 ## Table of contents
 
