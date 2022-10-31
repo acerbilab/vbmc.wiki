@@ -2,7 +2,7 @@
 
 This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
 
-For a VBMC tutorial with detailed examples, see [vbmc_examples.m](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m).
+For a VBMC tutorial with detailed examples, see [vbmc_examples.m](https://github.com/acerbilab/vbmc/blob/master/vbmc_examples.m).
 
 If you have questions not covered here, please feel free to ask me at luigi.acerbi@helsinki.fi (putting 'VBMC' in the subject of the email).
 
@@ -78,13 +78,13 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   If the likelihood function is computationally expensive *and* non-smooth (or it produces a pathological posterior), then, well, tough luck. In this case, you may see if revising your model, for example by changing the parameterization, produces a posterior landscape which is more compatible with the approximations used by VBMC.
 
-  Alternatively, you may give up on full (approximate) Bayesian inference, and resort instead to maximum-likelihood (or maximum-a-posteriori) estimation, using an efficient optimization algorithm such as [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
+  Alternatively, you may give up on full (approximate) Bayesian inference, and resort instead to maximum-likelihood (or maximum-a-posteriori) estimation, using an efficient optimization algorithm such as [Bayesian Adaptive Direct Search (BADS)](https://github.com/acerbilab/bads).
 
 ## Installation
 
 - #### Where can I download VBMC?
 
-  [Here](https://github.com/lacerbi/vbmc/archive/master.zip).
+  [Here](https://github.com/acerbilab/vbmc/archive/master.zip).
 
 - #### Which MATLAB toolboxes or external packages does VBMC require?
 
@@ -179,7 +179,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Note that a starting point cannot be *on* the bounds `LB` or `UB`. You can avoid this issue by constraining the preliminary optimization to be inside the plausible box, that is within `PLB` and `PUB`  (see also [below](#how-do-i-choose-plb-and-pub)).
 
-  For example, you can use [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads) to perform the preliminary optimization inside the plausible box, as follows:
+  For example, you can use [Bayesian Adaptive Direct Search (BADS)](https://github.com/acerbilab/bads) to perform the preliminary optimization inside the plausible box, as follows:
   ```matlab
   % Pick starting point via a preliminary optimization with BADS
   nvars = numel(PLB);
@@ -264,7 +264,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Also, if you have a struct or cell array which stores multiple variational posteriors (e.g., `vp{1}`,`vp{2}`,...), you can call `vbmc_diagnostics` to run some convergence tests.
 
-  You can see several usage examples in the VBMC tutorial [here](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m).
+  You can see several usage examples in the VBMC tutorial [here](https://github.com/acerbilab/vbmc/blob/master/vbmc_examples.m).
 
 - #### What are `elbo` and `elbo_sd`?
 
@@ -278,7 +278,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### How is `overhead` in `OUTPUT` defined?
 
-  This field of `OUTPUT` contains the *fractional overhead*, defined as (*total running time* / *total function time* - 1). Typically, you would expect `overhead` to be of order 1 or smaller for normal runs of VBMC. If the overhead is *much* larger than 1 (e.g., 10 or more), your problem affords fast evaluations and it is possible that it would benefit from other algorithms than VBMC (see [above](https://github.com/lacerbi/vbmc/wiki#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)).
+  This field of `OUTPUT` contains the *fractional overhead*, defined as (*total running time* / *total function time* - 1). Typically, you would expect `overhead` to be of order 1 or smaller for normal runs of VBMC. If the overhead is *much* larger than 1 (e.g., 10 or more), your problem affords fast evaluations and it is possible that it would benefit from other algorithms than VBMC (see [above](https://github.com/acerbilab/vbmc/wiki#what-do-i-do-if-vbmc-is-not-suited-for-my-problem)).
 
   For VBMC test problems and examples, you will find that the reported overhead is astronomical, which is expected since for demonstration purposes we are using simple analytical functions which are extremely fast to evaluate.
 
@@ -299,19 +299,19 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   No. In order to perform inference with a noisy target function, you need to:
   - manually set `OPTIONS.SpecifyTargetNoise` to `true`; 
-  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation (SD) of the log-joint evaluation at `X`. See [below](https://github.com/lacerbi/vbmc/wiki#how-do-i-estimate-the-standard-deviation-of-the-noisy-log-likelihood) and Example 5 in the [VBMC tutorial](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m) for further information.
+  - pass to VBMC a function `fun` that returns as *second output* an estimate of the standard deviation (SD) of the log-joint evaluation at `X`. See [below](https://github.com/acerbilab/vbmc/wiki#how-do-i-estimate-the-standard-deviation-of-the-noisy-log-likelihood) and Example 5 in the [VBMC tutorial](https://github.com/acerbilab/vbmc/blob/master/vbmc_examples.m) for further information.
 
 - #### Does VBMC automatically infer the amount of noise in the target function?
 
-  No. See [above](https://github.com/lacerbi/vbmc/wiki#does-vbmc-automatically-detect-that-the-target-function-is-noisy).
+  No. See [above](https://github.com/acerbilab/vbmc/wiki#does-vbmc-automatically-detect-that-the-target-function-is-noisy).
 
 - #### Can I use *any* technique to estimate a noisy log-likelihood?
 
-  Kind of. Whatever estimation technique you use, VBMC expects the estimates of the log-likelihood (or log-joint) to be approximately unbiased and normally-distributed, with an available estimate of the standard deviation. [*Inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs) is a technique that checks all these boxes. The *synthetic likelihood* (SL) method could also work.
+  Kind of. Whatever estimation technique you use, VBMC expects the estimates of the log-likelihood (or log-joint) to be approximately unbiased and normally-distributed, with an available estimate of the standard deviation. [*Inverse binomial sampling* (IBS)](https://github.com/acerbilab/ibs) is a technique that checks all these boxes. The *synthetic likelihood* (SL) method could also work.
 
 - #### How do I estimate the standard deviation of the noisy log-likelihood?
 
-  If you use [*inverse binomial sampling* (IBS)](https://github.com/lacerbi/ibs), the algorithm returns the variability of the estimate as second output. Just ensure that the variability is returned as *standard deviation* (SD) and not as the variance (depending on the implementation, you may have to change some options of `ibslike`).
+  If you use [*inverse binomial sampling* (IBS)](https://github.com/acerbilab/ibs), the algorithm returns the variability of the estimate as second output. Just ensure that the variability is returned as *standard deviation* (SD) and not as the variance (depending on the implementation, you may have to change some options of `ibslike`).
 
   Otherwise, you can also estimate the SD via bootstrap or similar approaches.
 
@@ -321,7 +321,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Wait, can I just remove stochasticity by fixing the random seed at each function call?
 
-  No, that is a silly idea. This approach might *freeze* the noise, but would not remove it (see [here](https://github.com/lacerbi/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
+  No, that is a silly idea. This approach might *freeze* the noise, but would not remove it (see [here](https://github.com/acerbilab/bads/wiki#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)).
 
 
 ## Display
@@ -354,7 +354,7 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
   - In the simplest case, the VBMC algorithm fails to converge within the allotted budget of target function evaluations.
     - This is easy to detect (look at `EXITFLAG` or at the `OUTPUT` structure). There may be several distinct reasons for failure of convergence (see below).
   - VBMC converges, but the variational optimization has only found a *local* optimum.
-    - You cannot detect this issue by looking at a *single* VBMC run. For this reason, I recommend to run several VBMC runs from different starting points (at least 3-4) and compare the solutions, for example via visual inspection of the posteriors and using the `vbmc_diagnostics` function (see also Example 4 in the [VBMC tutorial](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m)).
+    - You cannot detect this issue by looking at a *single* VBMC run. For this reason, I recommend to run several VBMC runs from different starting points (at least 3-4) and compare the solutions, for example via visual inspection of the posteriors and using the `vbmc_diagnostics` function (see also Example 4 in the [VBMC tutorial](https://github.com/acerbilab/vbmc/blob/master/vbmc_examples.m)).
   - Multiple runs of VBMC converge to pretty much the same variational solution, which fails to capture important aspects of the true posterior.
     - This problem has no obvious solution, in that it is intrinsic to the fact that we are using an approximation that it may deviate from the true posterior. For example, variational posteriors, for how the variational objective is defined, tend to underestimate the true uncertainty of the posterior. You can use [*posterior predictive checks*](https://stats.stackexchange.com/questions/115157/what-are-posterior-predictive-checks-and-what-makes-them-useful) to gain confidence that the found solution makes sensible predictions, also in terms of calibration.
 
@@ -362,7 +362,7 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
   Lack of convergence is reported when VBMC reaches the maximum number of function evaluations, but the variational solution has not stabilized according to the reliability index. To understand better what's going on, and how you could solve this issue, have a look at the VBMC trace across iterations:
 
-  - On average, `Mean[ELBO]` has been increasing while `Std[ELBO]` has been decreasing over the last iterations, with some fluctuations. This suggests that VBMC is converging, it probably just needs more iterations. Restart VBMC using the returned solution as starting point, for a better initialization of the algorithm (see Example 3 in the [VBMC tutorial](https://github.com/lacerbi/vbmc/blob/master/vbmc_examples.m)).
+  - On average, `Mean[ELBO]` has been increasing while `Std[ELBO]` has been decreasing over the last iterations, with some fluctuations. This suggests that VBMC is converging, it probably just needs more iterations. Restart VBMC using the returned solution as starting point, for a better initialization of the algorithm (see Example 3 in the [VBMC tutorial](https://github.com/acerbilab/vbmc/blob/master/vbmc_examples.m)).
 
   - `Mean[ELBO]` and `Std[ELBO]` have been fluctuating wildly across iterations. This suggests that VBMC cannot build a reasonable Gaussian process (GP) approximation of the target posterior. There could be a number of reasons for that, but in many cases, the GP approximation is failing because VBMC has accidentally sampled one or a few points with *extremely* low posterior probability density. Because of these points, the GP approximation ends up having a very high output scale parameter (that is, the GP models a wildly fluctuating function). Sometimes, starting with a *narrower* plausible range, which only includes a region of (relatively) high posterior probability mass, is enough to prevent this kind of divergence.
 
@@ -414,8 +414,8 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
   Fair enough — just be aware that you may be missing important features of your model and data, and your estimates and predictions might be way overconfident.
 
-  If you only care about finding point estimates, you might want to have a look at our method for efficient Bayesian optimization, [Bayesian Adaptive Direct Search (BADS)](https://github.com/lacerbi/bads).
+  If you only care about finding point estimates, you might want to have a look at our method for efficient Bayesian optimization, [Bayesian Adaptive Direct Search (BADS)](https://github.com/acerbilab/bads).
 
 - #### Are you planning to port VBMC to other languages?
 
-  I would like to port VBMC to Python, but there is a lot to be done for this to happen. See also [here](https://github.com/lacerbi/vbmc#vbmc-for-other-programming-languages) for updates.
+  I would like to port VBMC to Python, but there is a lot to be done for this to happen. See also [here](https://github.com/acerbilab/vbmc#vbmc-for-other-programming-languages) for updates.
