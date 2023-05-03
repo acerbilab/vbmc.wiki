@@ -417,4 +417,4 @@ This is part of the normal functioning of VBMC. However, if the ELBO keeps oscil
 
 - #### Are you planning to port VBMC to other languages?
 
-  I would like to port VBMC to Python, but there is a lot to be done for this to happen. See also [here](https://github.com/acerbilab/vbmc#vbmc-for-other-programming-languages) for updates.
+  VBMC is available in MATLAB [here](https://github.com/acerbilab/vbmc) and in Python as the [PyVBMC package](https://github.com/acerbilab/pyvbmc). Currently, there is no plan to port the algorithm to other languages, since there are ways to run the Python version from several other languages (for example, our users have been able to run PyVBMC from [Julia](https://cjdoris.github.io/PythonCall.jl/stable/)).
