@@ -1,8 +1,11 @@
 # VBMC: Frequently Asked Questions
 
 This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
+This document was originally started for the MATLAB version of VBMC, but most of the answers also apply to the Python version ([PyVBMC](https://github.com/acerbilab/pyvbmc)).
 
-For a VBMC tutorial with detailed examples, see [vbmc_examples.m](https://github.com/acerbilab/vbmc/blob/master/vbmc_examples.m).
+For a tutorial with detailed examples, see:
+- [vbmc_examples.m](https://github.com/acerbilab/vbmc/blob/master/vbmc_examples.m) for MATLAB;
+- The [Jupyter notebook examples](https://acerbilab.github.io/pyvbmc/examples.html) for Python.
 
 If you have questions not covered here, please feel free to ask in the lab [Discussions forum](https://github.com/orgs/acerbilab/discussions).
 
